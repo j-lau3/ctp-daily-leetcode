@@ -1,6 +1,6 @@
-# Posts LeetCode's daily challenge into Discord, once per problem.
+# Posts an easy, a medium and a hard LeetCode problem from one category into Discord, once a day.
 # GitHub delays and drops scheduled runs by hours, so this asks for many slots and
-# the first one to run after 00:00 UTC posts; the rest see it's done and stop.
+# the first one to run after midnight in New York posts; the rest see it's done and stop.
 # last_posted.txt (committed back) remembers the date. The daily commit also keeps
 # the schedule alive: GitHub disables it after 60 days without repo activity.
 # Secret: LEETCODE_WEBHOOK_URL. Optional variable: LEETCODE_PING_ROLE_ID.
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Post today's problem even if it already went out"
+        description: "Post today's problems even if they already went out"
         type: boolean
         default: false
       dry_run:
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}  # the branch tip, not the commit from when the run was queued
-      - name: Post the daily challenge
+      - name: Post today's problems
         env:
           LEETCODE_WEBHOOK_URL: ${{ secrets.LEETCODE_WEBHOOK_URL }}
           LEETCODE_PING_ROLE_ID: ${{ vars.LEETCODE_PING_ROLE_ID }}

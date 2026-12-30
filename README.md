@@ -1,20 +1,27 @@
 # ctp-daily-leetcode
 
-Posts [LeetCode's daily challenge](https://leetcode.com/problemset/) into a Discord channel, once per problem: the link, difficulty, acceptance rate, topics (behind a spoiler) and a countdown to the next one.
+Posts three LeetCode problems a day into a Discord channel: an easy, a medium and a hard, all from the same category, so people start to recognize the pattern. Each post names the pattern, says how to spot it and encourages trying all three.
+
+There are 13 categories, one a day in turn, from Two Pointers to Dynamic Programming. Each time a category comes round it moves on to its next three problems, so nothing repeats for 65 days (except Backtracking's easy one, after 39: LeetCode has only three free ones).
 
 ## Setup
 
 1. In the Discord channel: **Edit Channel → Integrations → Webhooks → New Webhook**, then **Copy Webhook URL**.
 2. In this repo: **Settings → Secrets and variables → Actions → New repository secret**, named `LEETCODE_WEBHOOK_URL`, with that URL.
    Optional, on the **Variables** tab: `LEETCODE_PING_ROLE_ID`, the role to ping.
-3. **Actions → LeetCode to Discord → Run workflow** to post today's problem now. `dry_run` only prints; `force` posts again.
+3. **Actions → LeetCode to Discord → Run workflow** to post today's problems now. `dry_run` only prints; `force` posts again.
 
-The problem changes at 00:00 UTC (7 or 8 p.m. in New York), and the first scheduled run after that posts it. GitHub often starts scheduled runs hours late, so the time varies from day to day. `last_posted.txt` (committed by the workflow) remembers the last date sent.
+A new day starts at midnight in New York, and the first scheduled run after that posts. GitHub often starts scheduled runs hours late, so the time varies from day to day. `last_posted.txt` (committed by the workflow) remembers the last date sent.
+
+## Changing the problems
+
+`problems.json` holds the categories in rotation order, each with its hint (`spot_it`) and problems. Add, swap or reorder freely; reordering or adding a category shifts which one comes up on a given day. `--check` (also run on every PR) confirms each problem exists, is free, has the right difficulty and carries one of the category's LeetCode `tags`.
 
 ## Locally
 
 ```sh
-python3 leetcode_to_discord.py --dry-run     # preview today's problem
+python3 leetcode_to_discord.py --dry-run     # preview today's message
+python3 leetcode_to_discord.py --check       # check problems.json against LeetCode
 python3 -m unittest discover -s tests
 ```
 
