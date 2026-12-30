@@ -1,412 +1,479 @@
 [
   {
-    "name": "Arrays & Hashing",
-    "tags": ["array", "hash-table", "string"],
-    "spot_it": "you keep asking \"have I seen this before?\" or \"how many of these are there?\"",
+    "name": "Array / String",
+    "weight": 3,
+    "tags": ["array", "string"],
+    "spot_it": "you can walk through the input once or twice and carry just enough information along.",
     "Easy": [
-      {"id": 1, "title": "Two Sum", "slug": "two-sum"},
-      {"id": 217, "title": "Contains Duplicate", "slug": "contains-duplicate"},
-      {"id": 242, "title": "Valid Anagram", "slug": "valid-anagram"},
-      {"id": 169, "title": "Majority Element", "slug": "majority-element"},
-      {"id": 205, "title": "Isomorphic Strings", "slug": "isomorphic-strings"}
+      {"id": 1768, "title": "Merge Strings Alternately", "slug": "merge-strings-alternately", "hint": "Walk both strings with one index and append whichever letters still exist."},
+      {"id": 169, "title": "Majority Element", "slug": "majority-element", "hint": "Pair off different elements and cancel them. What has to be left?"},
+      {"id": 345, "title": "Reverse Vowels of a String", "slug": "reverse-vowels-of-a-string", "hint": "Move in from both ends, stopping only at vowels."},
+      {"id": 724, "title": "Find Pivot Index", "slug": "find-pivot-index", "hint": "If you know the total and the left sum, you know the right sum."},
+      {"id": 58, "title": "Length of Last Word", "slug": "length-of-last-word", "hint": "Start from the end of the string."},
+      {"id": 1431, "title": "Kids With the Greatest Number of Candies", "slug": "kids-with-the-greatest-number-of-candies", "hint": "You only need to compare each kid with one number."},
+      {"id": 28, "title": "Find the Index of the First Occurrence in a String", "slug": "find-the-index-of-the-first-occurrence-in-a-string", "hint": "Try every starting position first. Where can you stop trying?"},
+      {"id": 1480, "title": "Running Sum of 1d Array", "slug": "running-sum-of-1d-array", "hint": "Each answer is the previous answer plus one number."},
+      {"id": 27, "title": "Remove Element", "slug": "remove-element", "hint": "Keep one index for where the next kept value goes."}
     ],
     "Medium": [
-      {"id": 49, "title": "Group Anagrams", "slug": "group-anagrams"},
-      {"id": 347, "title": "Top K Frequent Elements", "slug": "top-k-frequent-elements"},
-      {"id": 238, "title": "Product of Array Except Self", "slug": "product-of-array-except-self"},
-      {"id": 128, "title": "Longest Consecutive Sequence", "slug": "longest-consecutive-sequence"},
-      {"id": 36, "title": "Valid Sudoku", "slug": "valid-sudoku"}
+      {"id": 238, "title": "Product of Array Except Self", "slug": "product-of-array-except-self", "hint": "Each answer is everything to its left times everything to its right."},
+      {"id": 53, "title": "Maximum Subarray", "slug": "maximum-subarray", "hint": "At each number: is the best sum so far helping, or should you start over here?"},
+      {"id": 151, "title": "Reverse Words in a String", "slug": "reverse-words-in-a-string", "hint": "Split into words first. In place: reverse everything, then each word."},
+      {"id": 189, "title": "Rotate Array", "slug": "rotate-array", "hint": "Reverse the whole array, then look at what's still out of order."},
+      {"id": 5, "title": "Longest Palindromic Substring", "slug": "longest-palindromic-substring", "hint": "A palindrome mirrors around its center. How many centers are there?"},
+      {"id": 334, "title": "Increasing Triplet Subsequence", "slug": "increasing-triplet-subsequence", "hint": "Track the smallest value so far, and the smallest value that has something smaller before it."},
+      {"id": 8, "title": "String to Integer (atoi)", "slug": "string-to-integer-atoi", "hint": "Handle it in phases: spaces, sign, digits. Check for overflow before adding a digit."},
+      {"id": 443, "title": "String Compression", "slug": "string-compression", "hint": "One index reads groups, another writes the result behind it."},
+      {"id": 6, "title": "Zigzag Conversion", "slug": "zigzag-conversion", "hint": "Keep one string per row and a direction that flips at the top and bottom."}
     ],
     "Hard": [
-      {"id": 41, "title": "First Missing Positive", "slug": "first-missing-positive"},
-      {"id": 381, "title": "Insert Delete GetRandom O(1) - Duplicates allowed", "slug": "insert-delete-getrandom-o1-duplicates-allowed"},
-      {"id": 1224, "title": "Maximum Equal Frequency", "slug": "maximum-equal-frequency"},
-      {"id": 336, "title": "Palindrome Pairs", "slug": "palindrome-pairs"},
-      {"id": 1074, "title": "Number of Submatrices That Sum to Target", "slug": "number-of-submatrices-that-sum-to-target"}
+      {"id": 41, "title": "First Missing Positive", "slug": "first-missing-positive", "hint": "The answer is between 1 and n + 1, so the array itself can record which values exist."},
+      {"id": 68, "title": "Text Justification", "slug": "text-justification", "hint": "Decide which words fit on a line first, then hand out the spaces. The last line is special."},
+      {"id": 315, "title": "Count of Smaller Numbers After Self", "slug": "count-of-smaller-numbers-after-self", "hint": "During a merge sort, count how many right-half elements jump ahead of each left one."},
+      {"id": 768, "title": "Max Chunks To Make Sorted II", "slug": "max-chunks-to-make-sorted-ii", "hint": "You can cut wherever everything on the left is at most everything on the right."},
+      {"id": 214, "title": "Shortest Palindrome", "slug": "shortest-palindrome", "hint": "Find the longest palindrome that starts at the first letter."},
+      {"id": 862, "title": "Shortest Subarray with Sum at Least K", "slug": "shortest-subarray-with-sum-at-least-k", "hint": "Use prefix sums, and drop any start that a later, smaller prefix makes useless."},
+      {"id": 65, "title": "Valid Number", "slug": "valid-number", "hint": "Track what you've seen so far: a digit, a dot, an exponent."},
+      {"id": 493, "title": "Reverse Pairs", "slug": "reverse-pairs", "hint": "Two sorted halves make the count easy. Count before you merge."},
+      {"id": 1392, "title": "Longest Happy Prefix", "slug": "longest-happy-prefix", "hint": "This is exactly what the KMP failure table stores."}
+    ]
+  },
+  {
+    "name": "Hash Map / Set",
+    "weight": 3,
+    "tags": ["hash-table"],
+    "spot_it": "you keep asking \"have I seen this before?\" or \"how many of these are there?\"",
+    "Easy": [
+      {"id": 1, "title": "Two Sum", "slug": "two-sum", "hint": "For each number, what other number would complete the pair? Have you seen it?"},
+      {"id": 217, "title": "Contains Duplicate", "slug": "contains-duplicate", "hint": "What structure tells you instantly whether you've seen a value?"},
+      {"id": 242, "title": "Valid Anagram", "slug": "valid-anagram", "hint": "Anagrams have the same letter counts."},
+      {"id": 205, "title": "Isomorphic Strings", "slug": "isomorphic-strings", "hint": "The mapping has to work in both directions."},
+      {"id": 383, "title": "Ransom Note", "slug": "ransom-note", "hint": "Count what you have, then spend it."},
+      {"id": 290, "title": "Word Pattern", "slug": "word-pattern", "hint": "Map letters to words and words to letters."},
+      {"id": 1207, "title": "Unique Number of Occurrences", "slug": "unique-number-of-occurrences", "hint": "Count values, then check the counts themselves for duplicates."},
+      {"id": 2215, "title": "Find the Difference of Two Arrays", "slug": "find-the-difference-of-two-arrays", "hint": "Turn both into sets first."},
+      {"id": 349, "title": "Intersection of Two Arrays", "slug": "intersection-of-two-arrays", "hint": "Put one array in a set and look up the other."}
+    ],
+    "Medium": [
+      {"id": 49, "title": "Group Anagrams", "slug": "group-anagrams", "hint": "What key would be identical for every anagram of a word?"},
+      {"id": 347, "title": "Top K Frequent Elements", "slug": "top-k-frequent-elements", "hint": "A count can't be larger than n, so you can use counts as bucket indexes."},
+      {"id": 128, "title": "Longest Consecutive Sequence", "slug": "longest-consecutive-sequence", "hint": "Only start counting at numbers that have no left neighbor."},
+      {"id": 560, "title": "Subarray Sum Equals K", "slug": "subarray-sum-equals-k", "hint": "If the running sum is S, which earlier running sums would leave exactly k?"},
+      {"id": 36, "title": "Valid Sudoku", "slug": "valid-sudoku", "hint": "Every cell belongs to one row, one column and one box. How do you number the boxes?"},
+      {"id": 380, "title": "Insert Delete GetRandom O(1)", "slug": "insert-delete-getrandom-o1", "hint": "Removing from the end of an array is O(1). Can you make any removal look like that?"},
+      {"id": 1657, "title": "Determine if Two Strings Are Close", "slug": "determine-if-two-strings-are-close", "hint": "The operations keep two things unchanged: which letters exist, and the collection of counts."},
+      {"id": 2352, "title": "Equal Row and Column Pairs", "slug": "equal-row-and-column-pairs", "hint": "Use a whole row as a hash key."},
+      {"id": 525, "title": "Contiguous Array", "slug": "contiguous-array", "hint": "Treat 0 as -1. What does an equal count look like in the running sum?"}
+    ],
+    "Hard": [
+      {"id": 381, "title": "Insert Delete GetRandom O(1) - Duplicates allowed", "slug": "insert-delete-getrandom-o1-duplicates-allowed", "hint": "Same swap-with-last trick, but each value needs a set of positions."},
+      {"id": 1074, "title": "Number of Submatrices That Sum to Target", "slug": "number-of-submatrices-that-sum-to-target", "hint": "Fix two rows and it becomes the 1D subarray sum problem."},
+      {"id": 336, "title": "Palindrome Pairs", "slug": "palindrome-pairs", "hint": "Split each word in two. If one part is a palindrome, whose reverse do you need?"},
+      {"id": 2306, "title": "Naming a Company", "slug": "naming-a-company", "hint": "Group names by everything after the first letter, then compare pairs of first letters."},
+      {"id": 1224, "title": "Maximum Equal Frequency", "slug": "maximum-equal-frequency", "hint": "Keep counts, and counts of counts. Which few shapes become equal after one removal?"},
+      {"id": 1001, "title": "Grid Illumination", "slug": "grid-illumination", "hint": "Don't light cells. Count lamps per row, column and diagonal."},
+      {"id": 2122, "title": "Recover the Original Array", "slug": "recover-the-original-array", "hint": "The smallest number belongs to the lower array. Try each partner for it to guess k."},
+      {"id": 2009, "title": "Minimum Number of Operations to Make Array Continuous", "slug": "minimum-number-of-operations-to-make-array-continuous", "hint": "Remove duplicates and sort. For each start, how many values already fit in the range?"},
+      {"id": 2949, "title": "Count Beautiful Substrings II", "slug": "count-beautiful-substrings-ii", "hint": "Balanced means the running difference repeats. What must repeat about the length too?"}
     ]
   },
   {
     "name": "Two Pointers",
+    "weight": 2,
     "tags": ["two-pointers"],
     "spot_it": "the input is sorted (or can be), and you're comparing or pairing items from two positions.",
     "Easy": [
-      {"id": 125, "title": "Valid Palindrome", "slug": "valid-palindrome"},
-      {"id": 283, "title": "Move Zeroes", "slug": "move-zeroes"},
-      {"id": 26, "title": "Remove Duplicates from Sorted Array", "slug": "remove-duplicates-from-sorted-array"},
-      {"id": 977, "title": "Squares of a Sorted Array", "slug": "squares-of-a-sorted-array"},
-      {"id": 392, "title": "Is Subsequence", "slug": "is-subsequence"}
+      {"id": 125, "title": "Valid Palindrome", "slug": "valid-palindrome", "hint": "Compare from both ends and skip anything that isn't a letter or digit."},
+      {"id": 283, "title": "Move Zeroes", "slug": "move-zeroes", "hint": "One pointer scans, the other marks where the next non-zero goes."},
+      {"id": 26, "title": "Remove Duplicates from Sorted Array", "slug": "remove-duplicates-from-sorted-array", "hint": "Sorted means duplicates are neighbors, so compare with the last value you kept."},
+      {"id": 977, "title": "Squares of a Sorted Array", "slug": "squares-of-a-sorted-array", "hint": "The largest square is always at one of the two ends."},
+      {"id": 392, "title": "Is Subsequence", "slug": "is-subsequence", "hint": "Move through the long string, and advance in the short one only on a match."}
     ],
     "Medium": [
-      {"id": 167, "title": "Two Sum II - Input Array Is Sorted", "slug": "two-sum-ii-input-array-is-sorted"},
-      {"id": 15, "title": "3Sum", "slug": "3sum"},
-      {"id": 11, "title": "Container With Most Water", "slug": "container-with-most-water"},
-      {"id": 75, "title": "Sort Colors", "slug": "sort-colors"},
-      {"id": 16, "title": "3Sum Closest", "slug": "3sum-closest"}
+      {"id": 167, "title": "Two Sum II - Input Array Is Sorted", "slug": "two-sum-ii-input-array-is-sorted", "hint": "Start at both ends. If the sum is too big, which side has to move?"},
+      {"id": 15, "title": "3Sum", "slug": "3sum", "hint": "Sort, fix one number, and you're back to two sum on a sorted array."},
+      {"id": 11, "title": "Container With Most Water", "slug": "container-with-most-water", "hint": "Moving the taller side can never help. Why?"},
+      {"id": 75, "title": "Sort Colors", "slug": "sort-colors", "hint": "Keep three regions: 0s on the left, 2s on the right, unknown in between."},
+      {"id": 16, "title": "3Sum Closest", "slug": "3sum-closest", "hint": "Same walk as 3Sum, but remember the best distance along the way."}
     ],
     "Hard": [
-      {"id": 42, "title": "Trapping Rain Water", "slug": "trapping-rain-water"},
-      {"id": 1537, "title": "Get the Maximum Score", "slug": "get-the-maximum-score"},
-      {"id": 1793, "title": "Maximum Score of a Good Subarray", "slug": "maximum-score-of-a-good-subarray"},
-      {"id": 2193, "title": "Minimum Number of Moves to Make Palindrome", "slug": "minimum-number-of-moves-to-make-palindrome"},
-      {"id": 719, "title": "Find K-th Smallest Pair Distance", "slug": "find-k-th-smallest-pair-distance"}
+      {"id": 42, "title": "Trapping Rain Water", "slug": "trapping-rain-water", "hint": "Water above a bar depends on the lower of its highest left and highest right walls."},
+      {"id": 1537, "title": "Get the Maximum Score", "slug": "get-the-maximum-score", "hint": "Between shared values the paths are independent, so take the better one each time."},
+      {"id": 1793, "title": "Maximum Score of a Good Subarray", "slug": "maximum-score-of-a-good-subarray", "hint": "Start at k and always grow toward the taller neighbor."},
+      {"id": 2193, "title": "Minimum Number of Moves to Make Palindrome", "slug": "minimum-number-of-moves-to-make-palindrome", "hint": "Fix the outermost pair first, using the closest match, then move inward."},
+      {"id": 719, "title": "Find K-th Smallest Pair Distance", "slug": "find-k-th-smallest-pair-distance", "hint": "Guess a distance. How fast can you count the pairs that are at most that far apart?"}
     ]
   },
   {
     "name": "Sliding Window",
+    "weight": 2,
     "tags": ["sliding-window"],
     "spot_it": "you want the longest, shortest or best contiguous stretch of an array or string.",
     "Easy": [
-      {"id": 643, "title": "Maximum Average Subarray I", "slug": "maximum-average-subarray-i"},
-      {"id": 219, "title": "Contains Duplicate II", "slug": "contains-duplicate-ii"},
-      {"id": 1876, "title": "Substrings of Size Three with Distinct Characters", "slug": "substrings-of-size-three-with-distinct-characters"},
-      {"id": 1984, "title": "Minimum Difference Between Highest and Lowest of K Scores", "slug": "minimum-difference-between-highest-and-lowest-of-k-scores"},
-      {"id": 2379, "title": "Minimum Recolors to Get K Consecutive Black Blocks", "slug": "minimum-recolors-to-get-k-consecutive-black-blocks"}
+      {"id": 643, "title": "Maximum Average Subarray I", "slug": "maximum-average-subarray-i", "hint": "Moving one step adds one number and drops one number."},
+      {"id": 219, "title": "Contains Duplicate II", "slug": "contains-duplicate-ii", "hint": "Keep a set of only the last k values."},
+      {"id": 1876, "title": "Substrings of Size Three with Distinct Characters", "slug": "substrings-of-size-three-with-distinct-characters", "hint": "The window is always 3 wide, so just check each one."},
+      {"id": 1984, "title": "Minimum Difference Between Highest and Lowest of K Scores", "slug": "minimum-difference-between-highest-and-lowest-of-k-scores", "hint": "Sort first. Then the best group sits side by side."},
+      {"id": 2379, "title": "Minimum Recolors to Get K Consecutive Black Blocks", "slug": "minimum-recolors-to-get-k-consecutive-black-blocks", "hint": "Count the white blocks in each window of size k."}
     ],
     "Medium": [
-      {"id": 3, "title": "Longest Substring Without Repeating Characters", "slug": "longest-substring-without-repeating-characters"},
-      {"id": 424, "title": "Longest Repeating Character Replacement", "slug": "longest-repeating-character-replacement"},
-      {"id": 567, "title": "Permutation in String", "slug": "permutation-in-string"},
-      {"id": 209, "title": "Minimum Size Subarray Sum", "slug": "minimum-size-subarray-sum"},
-      {"id": 1004, "title": "Max Consecutive Ones III", "slug": "max-consecutive-ones-iii"}
+      {"id": 3, "title": "Longest Substring Without Repeating Characters", "slug": "longest-substring-without-repeating-characters", "hint": "When a letter repeats, move the left edge past its earlier copy."},
+      {"id": 424, "title": "Longest Repeating Character Replacement", "slug": "longest-repeating-character-replacement", "hint": "A window works if its length minus its most common letter's count is at most k."},
+      {"id": 567, "title": "Permutation in String", "slug": "permutation-in-string", "hint": "A permutation is a window of fixed size with matching letter counts."},
+      {"id": 209, "title": "Minimum Size Subarray Sum", "slug": "minimum-size-subarray-sum", "hint": "Grow until the sum is big enough, then shrink while it still is."},
+      {"id": 1004, "title": "Max Consecutive Ones III", "slug": "max-consecutive-ones-iii", "hint": "Rephrase it: the longest window with at most k zeros."}
     ],
     "Hard": [
-      {"id": 76, "title": "Minimum Window Substring", "slug": "minimum-window-substring"},
-      {"id": 239, "title": "Sliding Window Maximum", "slug": "sliding-window-maximum"},
-      {"id": 992, "title": "Subarrays with K Different Integers", "slug": "subarrays-with-k-different-integers"},
-      {"id": 30, "title": "Substring with Concatenation of All Words", "slug": "substring-with-concatenation-of-all-words"},
-      {"id": 632, "title": "Smallest Range Covering Elements from K Lists", "slug": "smallest-range-covering-elements-from-k-lists"}
+      {"id": 76, "title": "Minimum Window Substring", "slug": "minimum-window-substring", "hint": "Grow until everything is covered, then shrink until it isn't. Track how many letters are satisfied."},
+      {"id": 239, "title": "Sliding Window Maximum", "slug": "sliding-window-maximum", "hint": "A smaller number with a bigger one after it can never be the maximum again."},
+      {"id": 992, "title": "Subarrays with K Different Integers", "slug": "subarrays-with-k-different-integers", "hint": "Exactly k equals at most k minus at most k - 1."},
+      {"id": 30, "title": "Substring with Concatenation of All Words", "slug": "substring-with-concatenation-of-all-words", "hint": "All words have the same length, so slide by whole words from each starting offset."},
+      {"id": 632, "title": "Smallest Range Covering Elements from K Lists", "slug": "smallest-range-covering-elements-from-k-lists", "hint": "Merge all the lists, keep track of which list each number is from, then find a window with every list."}
     ]
   },
   {
     "name": "Stack",
+    "weight": 2,
     "tags": ["stack"],
     "spot_it": "the most recent thing you haven't dealt with is the next one you need: nesting, undo, next greater.",
     "Easy": [
-      {"id": 20, "title": "Valid Parentheses", "slug": "valid-parentheses"},
-      {"id": 232, "title": "Implement Queue using Stacks", "slug": "implement-queue-using-stacks"},
-      {"id": 844, "title": "Backspace String Compare", "slug": "backspace-string-compare"},
-      {"id": 1047, "title": "Remove All Adjacent Duplicates In String", "slug": "remove-all-adjacent-duplicates-in-string"},
-      {"id": 682, "title": "Baseball Game", "slug": "baseball-game"}
+      {"id": 20, "title": "Valid Parentheses", "slug": "valid-parentheses", "hint": "A closing bracket has to match the most recent open one."},
+      {"id": 232, "title": "Implement Queue using Stacks", "slug": "implement-queue-using-stacks", "hint": "Pouring one stack into another reverses the order. Only pour when you have to."},
+      {"id": 844, "title": "Backspace String Compare", "slug": "backspace-string-compare", "hint": "Build each result with a stack, where backspace pops."},
+      {"id": 1047, "title": "Remove All Adjacent Duplicates In String", "slug": "remove-all-adjacent-duplicates-in-string", "hint": "Compare each letter with the top of what you've kept."},
+      {"id": 682, "title": "Baseball Game", "slug": "baseball-game", "hint": "Every operation only touches the last one or two scores."}
     ],
     "Medium": [
-      {"id": 155, "title": "Min Stack", "slug": "min-stack"},
-      {"id": 150, "title": "Evaluate Reverse Polish Notation", "slug": "evaluate-reverse-polish-notation"},
-      {"id": 739, "title": "Daily Temperatures", "slug": "daily-temperatures"},
-      {"id": 853, "title": "Car Fleet", "slug": "car-fleet"},
-      {"id": 394, "title": "Decode String", "slug": "decode-string"}
+      {"id": 155, "title": "Min Stack", "slug": "min-stack", "hint": "Store the minimum so far next to each value."},
+      {"id": 150, "title": "Evaluate Reverse Polish Notation", "slug": "evaluate-reverse-polish-notation", "hint": "An operator always uses the last two numbers. Watch their order."},
+      {"id": 739, "title": "Daily Temperatures", "slug": "daily-temperatures", "hint": "Keep the days still waiting for a warmer one. A warm day settles several at once."},
+      {"id": 853, "title": "Car Fleet", "slug": "car-fleet", "hint": "Go from the car nearest the target backward and compare arrival times."},
+      {"id": 394, "title": "Decode String", "slug": "decode-string", "hint": "On an opening bracket, save what you have so far and the repeat count."}
     ],
     "Hard": [
-      {"id": 84, "title": "Largest Rectangle in Histogram", "slug": "largest-rectangle-in-histogram"},
-      {"id": 224, "title": "Basic Calculator", "slug": "basic-calculator"},
-      {"id": 32, "title": "Longest Valid Parentheses", "slug": "longest-valid-parentheses"},
-      {"id": 895, "title": "Maximum Frequency Stack", "slug": "maximum-frequency-stack"},
-      {"id": 726, "title": "Number of Atoms", "slug": "number-of-atoms"}
+      {"id": 84, "title": "Largest Rectangle in Histogram", "slug": "largest-rectangle-in-histogram", "hint": "Each bar extends until it meets a shorter one. Keep bars in increasing height."},
+      {"id": 224, "title": "Basic Calculator", "slug": "basic-calculator", "hint": "On an open parenthesis, save the current result and sign, then start fresh."},
+      {"id": 32, "title": "Longest Valid Parentheses", "slug": "longest-valid-parentheses", "hint": "Stack indexes, not characters, and keep the last unmatched position at the bottom."},
+      {"id": 895, "title": "Maximum Frequency Stack", "slug": "maximum-frequency-stack", "hint": "Keep a separate stack for each frequency."},
+      {"id": 726, "title": "Number of Atoms", "slug": "number-of-atoms", "hint": "Each parenthesis opens a new set of counts, merged back with its multiplier."}
     ]
   },
   {
     "name": "Binary Search",
+    "weight": 2,
     "tags": ["binary-search"],
     "spot_it": "the data is sorted, or you can guess an answer and check whether to go higher or lower.",
     "Easy": [
-      {"id": 704, "title": "Binary Search", "slug": "binary-search"},
-      {"id": 35, "title": "Search Insert Position", "slug": "search-insert-position"},
-      {"id": 278, "title": "First Bad Version", "slug": "first-bad-version"},
-      {"id": 69, "title": "Sqrt(x)", "slug": "sqrtx"},
-      {"id": 374, "title": "Guess Number Higher or Lower", "slug": "guess-number-higher-or-lower"}
+      {"id": 704, "title": "Binary Search", "slug": "binary-search", "hint": "Which half can you rule out by looking at the middle?"},
+      {"id": 35, "title": "Search Insert Position", "slug": "search-insert-position", "hint": "Find the first position whose value is at least the target."},
+      {"id": 278, "title": "First Bad Version", "slug": "first-bad-version", "hint": "If the middle one is bad, the first bad one is there or earlier."},
+      {"id": 69, "title": "Sqrt(x)", "slug": "sqrtx", "hint": "Search for the largest number whose square isn't too big."},
+      {"id": 374, "title": "Guess Number Higher or Lower", "slug": "guess-number-higher-or-lower", "hint": "The feedback tells you which half to drop."}
     ],
     "Medium": [
-      {"id": 74, "title": "Search a 2D Matrix", "slug": "search-a-2d-matrix"},
-      {"id": 875, "title": "Koko Eating Bananas", "slug": "koko-eating-bananas"},
-      {"id": 153, "title": "Find Minimum in Rotated Sorted Array", "slug": "find-minimum-in-rotated-sorted-array"},
-      {"id": 33, "title": "Search in Rotated Sorted Array", "slug": "search-in-rotated-sorted-array"},
-      {"id": 981, "title": "Time Based Key-Value Store", "slug": "time-based-key-value-store"}
+      {"id": 74, "title": "Search a 2D Matrix", "slug": "search-a-2d-matrix", "hint": "Read row by row, the matrix is one sorted list."},
+      {"id": 875, "title": "Koko Eating Bananas", "slug": "koko-eating-bananas", "hint": "Guess a speed and check it. Faster always works if slower does."},
+      {"id": 153, "title": "Find Minimum in Rotated Sorted Array", "slug": "find-minimum-in-rotated-sorted-array", "hint": "Compare the middle with the right end to see which side has the drop."},
+      {"id": 33, "title": "Search in Rotated Sorted Array", "slug": "search-in-rotated-sorted-array", "hint": "At least one half is always properly sorted. Is the target inside it?"},
+      {"id": 981, "title": "Time Based Key-Value Store", "slug": "time-based-key-value-store", "hint": "Timestamps arrive in order, so each key's history is already sorted."}
     ],
     "Hard": [
-      {"id": 4, "title": "Median of Two Sorted Arrays", "slug": "median-of-two-sorted-arrays"},
-      {"id": 410, "title": "Split Array Largest Sum", "slug": "split-array-largest-sum"},
-      {"id": 154, "title": "Find Minimum in Rotated Sorted Array II", "slug": "find-minimum-in-rotated-sorted-array-ii"},
-      {"id": 1095, "title": "Find in Mountain Array", "slug": "find-in-mountain-array"},
-      {"id": 2141, "title": "Maximum Running Time of N Computers", "slug": "maximum-running-time-of-n-computers"}
+      {"id": 4, "title": "Median of Two Sorted Arrays", "slug": "median-of-two-sorted-arrays", "hint": "Cut both arrays so the left parts hold half the numbers. Search for the right cut in the shorter one."},
+      {"id": 410, "title": "Split Array Largest Sum", "slug": "split-array-largest-sum", "hint": "Guess the largest sum allowed. How many pieces would you need?"},
+      {"id": 154, "title": "Find Minimum in Rotated Sorted Array II", "slug": "find-minimum-in-rotated-sorted-array-ii", "hint": "Same as version one, but when middle equals right you can only drop one element."},
+      {"id": 1095, "title": "Find in Mountain Array", "slug": "find-in-mountain-array", "hint": "Three searches: the peak, then each side."},
+      {"id": 2141, "title": "Maximum Running Time of N Computers", "slug": "maximum-running-time-of-n-computers", "hint": "Guess a running time. No battery can give more than that time to the total."}
     ]
   },
   {
     "name": "Linked List",
+    "weight": 2,
     "tags": ["linked-list"],
     "spot_it": "you're rewiring next pointers, or need O(1) inserts and removals in the middle of an order.",
     "Easy": [
-      {"id": 206, "title": "Reverse Linked List", "slug": "reverse-linked-list"},
-      {"id": 21, "title": "Merge Two Sorted Lists", "slug": "merge-two-sorted-lists"},
-      {"id": 141, "title": "Linked List Cycle", "slug": "linked-list-cycle"},
-      {"id": 876, "title": "Middle of the Linked List", "slug": "middle-of-the-linked-list"},
-      {"id": 160, "title": "Intersection of Two Linked Lists", "slug": "intersection-of-two-linked-lists"}
+      {"id": 206, "title": "Reverse Linked List", "slug": "reverse-linked-list", "hint": "Save the next node before you change the pointer."},
+      {"id": 21, "title": "Merge Two Sorted Lists", "slug": "merge-two-sorted-lists", "hint": "A dummy head saves you from special cases."},
+      {"id": 141, "title": "Linked List Cycle", "slug": "linked-list-cycle", "hint": "If two runners go at different speeds on a loop, what must happen?"},
+      {"id": 876, "title": "Middle of the Linked List", "slug": "middle-of-the-linked-list", "hint": "When the fast pointer finishes, where is one going half its speed?"},
+      {"id": 160, "title": "Intersection of Two Linked Lists", "slug": "intersection-of-two-linked-lists", "hint": "Let each pointer walk its own list, then the other. They've gone the same distance."}
     ],
     "Medium": [
-      {"id": 143, "title": "Reorder List", "slug": "reorder-list"},
-      {"id": 19, "title": "Remove Nth Node From End of List", "slug": "remove-nth-node-from-end-of-list"},
-      {"id": 138, "title": "Copy List with Random Pointer", "slug": "copy-list-with-random-pointer"},
-      {"id": 2, "title": "Add Two Numbers", "slug": "add-two-numbers"},
-      {"id": 146, "title": "LRU Cache", "slug": "lru-cache"}
+      {"id": 143, "title": "Reorder List", "slug": "reorder-list", "hint": "Three steps you may know: find the middle, reverse the second half, merge."},
+      {"id": 19, "title": "Remove Nth Node From End of List", "slug": "remove-nth-node-from-end-of-list", "hint": "Give one pointer an n-node head start."},
+      {"id": 138, "title": "Copy List with Random Pointer", "slug": "copy-list-with-random-pointer", "hint": "You need a way to get from each old node to its copy."},
+      {"id": 2, "title": "Add Two Numbers", "slug": "add-two-numbers", "hint": "It's addition by hand. Don't forget the last carry."},
+      {"id": 146, "title": "LRU Cache", "slug": "lru-cache", "hint": "A hash map finds the node, and a doubly linked list keeps the order."}
     ],
     "Hard": [
-      {"id": 23, "title": "Merge k Sorted Lists", "slug": "merge-k-sorted-lists"},
-      {"id": 25, "title": "Reverse Nodes in k-Group", "slug": "reverse-nodes-in-k-group"},
-      {"id": 460, "title": "LFU Cache", "slug": "lfu-cache"},
-      {"id": 432, "title": "All O`one Data Structure", "slug": "all-oone-data-structure"},
-      {"id": 1206, "title": "Design Skiplist", "slug": "design-skiplist"}
+      {"id": 23, "title": "Merge k Sorted Lists", "slug": "merge-k-sorted-lists", "hint": "You always need the smallest of k heads. Or merge them in pairs."},
+      {"id": 25, "title": "Reverse Nodes in k-Group", "slug": "reverse-nodes-in-k-group", "hint": "Check that k nodes exist, reverse them, and reconnect both ends."},
+      {"id": 460, "title": "LFU Cache", "slug": "lfu-cache", "hint": "Keep one recency list per frequency, and track the lowest frequency."},
+      {"id": 432, "title": "All O`one Data Structure", "slug": "all-oone-data-structure", "hint": "Keep buckets of equal counts in a doubly linked list. Counts only move one step."},
+      {"id": 1206, "title": "Design Skiplist", "slug": "design-skiplist", "hint": "Several linked lists stacked up: go right while you can, otherwise go down."}
     ]
   },
   {
     "name": "Trees",
+    "weight": 2,
     "tags": ["tree", "binary-tree"],
     "spot_it": "the answer for a node can be built from the answers of its children.",
     "Easy": [
-      {"id": 226, "title": "Invert Binary Tree", "slug": "invert-binary-tree"},
-      {"id": 104, "title": "Maximum Depth of Binary Tree", "slug": "maximum-depth-of-binary-tree"},
-      {"id": 543, "title": "Diameter of Binary Tree", "slug": "diameter-of-binary-tree"},
-      {"id": 110, "title": "Balanced Binary Tree", "slug": "balanced-binary-tree"},
-      {"id": 100, "title": "Same Tree", "slug": "same-tree"}
+      {"id": 226, "title": "Invert Binary Tree", "slug": "invert-binary-tree", "hint": "Swap the children, then trust the recursion for the rest."},
+      {"id": 104, "title": "Maximum Depth of Binary Tree", "slug": "maximum-depth-of-binary-tree", "hint": "If you knew both children's depths, what would yours be?"},
+      {"id": 543, "title": "Diameter of Binary Tree", "slug": "diameter-of-binary-tree", "hint": "The longest path through a node uses the depth of both its sides."},
+      {"id": 110, "title": "Balanced Binary Tree", "slug": "balanced-binary-tree", "hint": "Return the height, and use a special value to say \"not balanced\"."},
+      {"id": 100, "title": "Same Tree", "slug": "same-tree", "hint": "Two trees match if the roots match and both pairs of subtrees do."}
     ],
     "Medium": [
-      {"id": 235, "title": "Lowest Common Ancestor of a Binary Search Tree", "slug": "lowest-common-ancestor-of-a-binary-search-tree"},
-      {"id": 102, "title": "Binary Tree Level Order Traversal", "slug": "binary-tree-level-order-traversal"},
-      {"id": 199, "title": "Binary Tree Right Side View", "slug": "binary-tree-right-side-view"},
-      {"id": 1448, "title": "Count Good Nodes in Binary Tree", "slug": "count-good-nodes-in-binary-tree"},
-      {"id": 98, "title": "Validate Binary Search Tree", "slug": "validate-binary-search-tree"}
+      {"id": 235, "title": "Lowest Common Ancestor of a Binary Search Tree", "slug": "lowest-common-ancestor-of-a-binary-search-tree", "hint": "Walk down until the two values go different ways."},
+      {"id": 102, "title": "Binary Tree Level Order Traversal", "slug": "binary-tree-level-order-traversal", "hint": "The queue's size at the start of a level tells you how many nodes are in it."},
+      {"id": 199, "title": "Binary Tree Right Side View", "slug": "binary-tree-right-side-view", "hint": "Take the last node of each level."},
+      {"id": 1448, "title": "Count Good Nodes in Binary Tree", "slug": "count-good-nodes-in-binary-tree", "hint": "Pass the largest value on the path down with you."},
+      {"id": 98, "title": "Validate Binary Search Tree", "slug": "validate-binary-search-tree", "hint": "Checking only the children isn't enough. Pass down the allowed range."}
     ],
     "Hard": [
-      {"id": 124, "title": "Binary Tree Maximum Path Sum", "slug": "binary-tree-maximum-path-sum"},
-      {"id": 297, "title": "Serialize and Deserialize Binary Tree", "slug": "serialize-and-deserialize-binary-tree"},
-      {"id": 968, "title": "Binary Tree Cameras", "slug": "binary-tree-cameras"},
-      {"id": 834, "title": "Sum of Distances in Tree", "slug": "sum-of-distances-in-tree"},
-      {"id": 987, "title": "Vertical Order Traversal of a Binary Tree", "slug": "vertical-order-traversal-of-a-binary-tree"}
+      {"id": 124, "title": "Binary Tree Maximum Path Sum", "slug": "binary-tree-maximum-path-sum", "hint": "What a node returns to its parent differs from what it can use for the answer."},
+      {"id": 297, "title": "Serialize and Deserialize Binary Tree", "slug": "serialize-and-deserialize-binary-tree", "hint": "Preorder works if you also write down the empty children."},
+      {"id": 968, "title": "Binary Tree Cameras", "slug": "binary-tree-cameras", "hint": "Work from the leaves up. A camera on a leaf's parent beats one on the leaf."},
+      {"id": 834, "title": "Sum of Distances in Tree", "slug": "sum-of-distances-in-tree", "hint": "Moving the root to a child brings some nodes one closer and the rest one farther."},
+      {"id": 987, "title": "Vertical Order Traversal of a Binary Tree", "slug": "vertical-order-traversal-of-a-binary-tree", "hint": "Give each node a row and column. The rest is sorting."}
     ]
   },
   {
     "name": "Tries",
+    "weight": 1,
     "tags": ["trie"],
     "spot_it": "many words share prefixes, and you keep looking things up by how they start.",
     "Easy": [
-      {"id": 14, "title": "Longest Common Prefix", "slug": "longest-common-prefix"},
-      {"id": 3042, "title": "Count Prefix and Suffix Pairs I", "slug": "count-prefix-and-suffix-pairs-i"}
+      {"id": 14, "title": "Longest Common Prefix", "slug": "longest-common-prefix", "hint": "Compare all the words one letter position at a time."},
+      {"id": 3042, "title": "Count Prefix and Suffix Pairs I", "slug": "count-prefix-and-suffix-pairs-i", "hint": "The limits are small, so check every pair directly."}
     ],
     "Medium": [
-      {"id": 208, "title": "Implement Trie (Prefix Tree)", "slug": "implement-trie-prefix-tree"},
-      {"id": 211, "title": "Design Add and Search Words Data Structure", "slug": "design-add-and-search-words-data-structure"},
-      {"id": 648, "title": "Replace Words", "slug": "replace-words"},
-      {"id": 677, "title": "Map Sum Pairs", "slug": "map-sum-pairs"},
-      {"id": 1268, "title": "Search Suggestions System", "slug": "search-suggestions-system"}
+      {"id": 208, "title": "Implement Trie (Prefix Tree)", "slug": "implement-trie-prefix-tree", "hint": "Each node needs its children and a flag for \"a word ends here\"."},
+      {"id": 211, "title": "Design Add and Search Words Data Structure", "slug": "design-add-and-search-words-data-structure", "hint": "A dot means trying every child at that point."},
+      {"id": 648, "title": "Replace Words", "slug": "replace-words", "hint": "Walk each word down the roots and stop at the first one that ends."},
+      {"id": 677, "title": "Map Sum Pairs", "slug": "map-sum-pairs", "hint": "Keep a running sum on every prefix. What changes when a key is overwritten?"},
+      {"id": 1268, "title": "Search Suggestions System", "slug": "search-suggestions-system", "hint": "After sorting the products, matches for a prefix sit next to each other."}
     ],
     "Hard": [
-      {"id": 212, "title": "Word Search II", "slug": "word-search-ii"},
-      {"id": 472, "title": "Concatenated Words", "slug": "concatenated-words"},
-      {"id": 745, "title": "Prefix and Suffix Search", "slug": "prefix-and-suffix-search"},
-      {"id": 1032, "title": "Stream of Characters", "slug": "stream-of-characters"},
-      {"id": 2416, "title": "Sum of Prefix Scores of Strings", "slug": "sum-of-prefix-scores-of-strings"}
+      {"id": 212, "title": "Word Search II", "slug": "word-search-ii", "hint": "Search the board once for all words together, and stop when no word has that prefix."},
+      {"id": 472, "title": "Concatenated Words", "slug": "concatenated-words", "hint": "For each word: can it be split into other words in the set?"},
+      {"id": 745, "title": "Prefix and Suffix Search", "slug": "prefix-and-suffix-search", "hint": "Combine the suffix and the word into one string you can search by prefix."},
+      {"id": 1032, "title": "Stream of Characters", "slug": "stream-of-characters", "hint": "You care about how the stream ends, so store the words backward."},
+      {"id": 2416, "title": "Sum of Prefix Scores of Strings", "slug": "sum-of-prefix-scores-of-strings", "hint": "Count how many words pass through each node."}
     ]
   },
   {
     "name": "Heap / Priority Queue",
+    "weight": 1,
     "tags": ["heap-priority-queue"],
     "spot_it": "you repeatedly need the largest, smallest or top K while the data keeps changing.",
     "Easy": [
-      {"id": 703, "title": "Kth Largest Element in a Stream", "slug": "kth-largest-element-in-a-stream"},
-      {"id": 1046, "title": "Last Stone Weight", "slug": "last-stone-weight"},
-      {"id": 506, "title": "Relative Ranks", "slug": "relative-ranks"},
-      {"id": 1337, "title": "The K Weakest Rows in a Matrix", "slug": "the-k-weakest-rows-in-a-matrix"},
-      {"id": 2558, "title": "Take Gifts From the Richest Pile", "slug": "take-gifts-from-the-richest-pile"}
+      {"id": 703, "title": "Kth Largest Element in a Stream", "slug": "kth-largest-element-in-a-stream", "hint": "Keep only the k largest. Which of those is the answer?"},
+      {"id": 1046, "title": "Last Stone Weight", "slug": "last-stone-weight", "hint": "You need the two heaviest stones, over and over."},
+      {"id": 506, "title": "Relative Ranks", "slug": "relative-ranks", "hint": "Process scores from the highest, remembering where each came from."},
+      {"id": 1337, "title": "The K Weakest Rows in a Matrix", "slug": "the-k-weakest-rows-in-a-matrix", "hint": "Order rows by soldier count, then by index."},
+      {"id": 2558, "title": "Take Gifts From the Richest Pile", "slug": "take-gifts-from-the-richest-pile", "hint": "You need the largest pile every second."}
     ],
     "Medium": [
-      {"id": 973, "title": "K Closest Points to Origin", "slug": "k-closest-points-to-origin"},
-      {"id": 215, "title": "Kth Largest Element in an Array", "slug": "kth-largest-element-in-an-array"},
-      {"id": 621, "title": "Task Scheduler", "slug": "task-scheduler"},
-      {"id": 355, "title": "Design Twitter", "slug": "design-twitter"},
-      {"id": 767, "title": "Reorganize String", "slug": "reorganize-string"}
+      {"id": 973, "title": "K Closest Points to Origin", "slug": "k-closest-points-to-origin", "hint": "You can compare squared distances and skip the root."},
+      {"id": 215, "title": "Kth Largest Element in an Array", "slug": "kth-largest-element-in-an-array", "hint": "Keep a heap of size k, or partition like quicksort and follow one side."},
+      {"id": 621, "title": "Task Scheduler", "slug": "task-scheduler", "hint": "The most frequent task decides the shape of the schedule."},
+      {"id": 355, "title": "Design Twitter", "slug": "design-twitter", "hint": "The feed is a merge of several lists that are already sorted by time."},
+      {"id": 767, "title": "Reorganize String", "slug": "reorganize-string", "hint": "Always place the most common letter that isn't the one you just used."}
     ],
     "Hard": [
-      {"id": 295, "title": "Find Median from Data Stream", "slug": "find-median-from-data-stream"},
-      {"id": 502, "title": "IPO", "slug": "ipo"},
-      {"id": 857, "title": "Minimum Cost to Hire K Workers", "slug": "minimum-cost-to-hire-k-workers"},
-      {"id": 407, "title": "Trapping Rain Water II", "slug": "trapping-rain-water-ii"},
-      {"id": 2402, "title": "Meeting Rooms III", "slug": "meeting-rooms-iii"}
+      {"id": 295, "title": "Find Median from Data Stream", "slug": "find-median-from-data-stream", "hint": "Split the numbers into a lower half and an upper half. What do you need from each?"},
+      {"id": 502, "title": "IPO", "slug": "ipo", "hint": "Among the projects you can afford, take the most profitable, then see what else you can afford."},
+      {"id": 857, "title": "Minimum Cost to Hire K Workers", "slug": "minimum-cost-to-hire-k-workers", "hint": "Sort by wage per quality. The highest ratio in the group sets everyone's pay."},
+      {"id": 407, "title": "Trapping Rain Water II", "slug": "trapping-rain-water-ii", "hint": "Start from the border and always move in from its lowest point."},
+      {"id": 2402, "title": "Meeting Rooms III", "slug": "meeting-rooms-iii", "hint": "Track two things: which rooms are free, and when the busy ones finish."}
     ]
   },
   {
     "name": "Backtracking",
+    "weight": 1,
     "tags": ["backtracking"],
     "spot_it": "you have to produce every combination, or try choices and undo the ones that fail.",
     "Easy": [
-      {"id": 257, "title": "Binary Tree Paths", "slug": "binary-tree-paths"},
-      {"id": 1863, "title": "Sum of All Subset XOR Totals", "slug": "sum-of-all-subset-xor-totals"},
-      {"id": 401, "title": "Binary Watch", "slug": "binary-watch"}
+      {"id": 257, "title": "Binary Tree Paths", "slug": "binary-tree-paths", "hint": "Carry the path down, and record it at a leaf."},
+      {"id": 1863, "title": "Sum of All Subset XOR Totals", "slug": "sum-of-all-subset-xor-totals", "hint": "For each number there are two choices: in or out."},
+      {"id": 401, "title": "Binary Watch", "slug": "binary-watch", "hint": "There are only 720 times to check."}
     ],
     "Medium": [
-      {"id": 78, "title": "Subsets", "slug": "subsets"},
-      {"id": 39, "title": "Combination Sum", "slug": "combination-sum"},
-      {"id": 46, "title": "Permutations", "slug": "permutations"},
-      {"id": 79, "title": "Word Search", "slug": "word-search"},
-      {"id": 131, "title": "Palindrome Partitioning", "slug": "palindrome-partitioning"}
+      {"id": 78, "title": "Subsets", "slug": "subsets", "hint": "For each element, branch on taking it or not."},
+      {"id": 39, "title": "Combination Sum", "slug": "combination-sum", "hint": "To avoid duplicates, never go back to an earlier candidate."},
+      {"id": 46, "title": "Permutations", "slug": "permutations", "hint": "At each position, try everything you haven't used yet."},
+      {"id": 79, "title": "Word Search", "slug": "word-search", "hint": "Mark a cell as used while you're on its path, and unmark it when you leave."},
+      {"id": 131, "title": "Palindrome Partitioning", "slug": "palindrome-partitioning", "hint": "Cut off a palindrome from the front and solve the rest."}
     ],
     "Hard": [
-      {"id": 51, "title": "N-Queens", "slug": "n-queens"},
-      {"id": 37, "title": "Sudoku Solver", "slug": "sudoku-solver"},
-      {"id": 980, "title": "Unique Paths III", "slug": "unique-paths-iii"},
-      {"id": 301, "title": "Remove Invalid Parentheses", "slug": "remove-invalid-parentheses"},
-      {"id": 282, "title": "Expression Add Operators", "slug": "expression-add-operators"}
+      {"id": 51, "title": "N-Queens", "slug": "n-queens", "hint": "One queen per row. What identifies a diagonal?"},
+      {"id": 37, "title": "Sudoku Solver", "slug": "sudoku-solver", "hint": "Keep sets for rows, columns and boxes so each check is instant."},
+      {"id": 980, "title": "Unique Paths III", "slug": "unique-paths-iii", "hint": "Count the empty squares first, so you know when a path has covered them all."},
+      {"id": 301, "title": "Remove Invalid Parentheses", "slug": "remove-invalid-parentheses", "hint": "Work out how many of each bracket must go before you start trying."},
+      {"id": 282, "title": "Expression Add Operators", "slug": "expression-add-operators", "hint": "Remember the last term you added, so multiplication can undo it."}
     ]
   },
   {
     "name": "Graphs",
+    "weight": 2,
     "tags": ["graph", "graph-theory", "breadth-first-search", "depth-first-search"],
     "spot_it": "things are connected to other things: grids, networks, prerequisites, fewest steps.",
     "Easy": [
-      {"id": 733, "title": "Flood Fill", "slug": "flood-fill"},
-      {"id": 463, "title": "Island Perimeter", "slug": "island-perimeter"},
-      {"id": 1971, "title": "Find if Path Exists in Graph", "slug": "find-if-path-exists-in-graph"},
-      {"id": 997, "title": "Find the Town Judge", "slug": "find-the-town-judge"},
-      {"id": 1791, "title": "Find Center of Star Graph", "slug": "find-center-of-star-graph"}
+      {"id": 733, "title": "Flood Fill", "slug": "flood-fill", "hint": "What happens if the new color equals the old one?"},
+      {"id": 463, "title": "Island Perimeter", "slug": "island-perimeter", "hint": "Each land cell adds 4. How much does a shared edge take away?"},
+      {"id": 1971, "title": "Find if Path Exists in Graph", "slug": "find-if-path-exists-in-graph", "hint": "Explore from the start and remember where you've been."},
+      {"id": 997, "title": "Find the Town Judge", "slug": "find-the-town-judge", "hint": "Count trust received minus trust given."},
+      {"id": 1791, "title": "Find Center of Star Graph", "slug": "find-center-of-star-graph", "hint": "The center is in every edge. How many edges do you need to look at?"}
     ],
     "Medium": [
-      {"id": 200, "title": "Number of Islands", "slug": "number-of-islands"},
-      {"id": 994, "title": "Rotting Oranges", "slug": "rotting-oranges"},
-      {"id": 207, "title": "Course Schedule", "slug": "course-schedule"},
-      {"id": 417, "title": "Pacific Atlantic Water Flow", "slug": "pacific-atlantic-water-flow"},
-      {"id": 133, "title": "Clone Graph", "slug": "clone-graph"}
+      {"id": 200, "title": "Number of Islands", "slug": "number-of-islands", "hint": "Each time you find new land, erase the whole island and count one."},
+      {"id": 994, "title": "Rotting Oranges", "slug": "rotting-oranges", "hint": "All rotten oranges spread at the same time, so start from all of them."},
+      {"id": 207, "title": "Course Schedule", "slug": "course-schedule", "hint": "It's impossible only if there's a cycle."},
+      {"id": 417, "title": "Pacific Atlantic Water Flow", "slug": "pacific-atlantic-water-flow", "hint": "Go backward: start at each ocean and climb."},
+      {"id": 133, "title": "Clone Graph", "slug": "clone-graph", "hint": "Keep a map from each node to its copy, and check it before you recurse."}
     ],
     "Hard": [
-      {"id": 127, "title": "Word Ladder", "slug": "word-ladder"},
-      {"id": 778, "title": "Swim in Rising Water", "slug": "swim-in-rising-water"},
-      {"id": 332, "title": "Reconstruct Itinerary", "slug": "reconstruct-itinerary"},
-      {"id": 815, "title": "Bus Routes", "slug": "bus-routes"},
-      {"id": 1857, "title": "Largest Color Value in a Directed Graph", "slug": "largest-color-value-in-a-directed-graph"}
+      {"id": 127, "title": "Word Ladder", "slug": "word-ladder", "hint": "Words are nodes, and one-letter changes are edges. Shortest path means BFS."},
+      {"id": 778, "title": "Swim in Rising Water", "slug": "swim-in-rising-water", "hint": "You want the path whose highest point is as low as possible."},
+      {"id": 332, "title": "Reconstruct Itinerary", "slug": "reconstruct-itinerary", "hint": "Use every edge once. Add an airport to the route only when it has no tickets left."},
+      {"id": 815, "title": "Bus Routes", "slug": "bus-routes", "hint": "Count buses, not stops. What if the routes are the nodes?"},
+      {"id": 1857, "title": "Largest Color Value in a Directed Graph", "slug": "largest-color-value-in-a-directed-graph", "hint": "Process nodes in topological order, carrying the best count for every color."}
     ]
   },
   {
     "name": "Dynamic Programming",
+    "weight": 1,
     "tags": ["dynamic-programming"],
     "spot_it": "you're counting ways or optimizing, and the same smaller subproblem keeps coming back.",
     "Easy": [
-      {"id": 70, "title": "Climbing Stairs", "slug": "climbing-stairs"},
-      {"id": 746, "title": "Min Cost Climbing Stairs", "slug": "min-cost-climbing-stairs"},
-      {"id": 121, "title": "Best Time to Buy and Sell Stock", "slug": "best-time-to-buy-and-sell-stock"},
-      {"id": 118, "title": "Pascal's Triangle", "slug": "pascals-triangle"},
-      {"id": 1137, "title": "N-th Tribonacci Number", "slug": "n-th-tribonacci-number"}
+      {"id": 70, "title": "Climbing Stairs", "slug": "climbing-stairs", "hint": "Your last move was from one step below or two."},
+      {"id": 746, "title": "Min Cost Climbing Stairs", "slug": "min-cost-climbing-stairs", "hint": "The cheapest way to a step depends only on the two before it."},
+      {"id": 121, "title": "Best Time to Buy and Sell Stock", "slug": "best-time-to-buy-and-sell-stock", "hint": "If you sell today, when should you have bought?"},
+      {"id": 118, "title": "Pascal's Triangle", "slug": "pascals-triangle", "hint": "Each row only needs the one above it."},
+      {"id": 1137, "title": "N-th Tribonacci Number", "slug": "n-th-tribonacci-number", "hint": "You only need to remember the last three values."}
     ],
     "Medium": [
-      {"id": 198, "title": "House Robber", "slug": "house-robber"},
-      {"id": 322, "title": "Coin Change", "slug": "coin-change"},
-      {"id": 300, "title": "Longest Increasing Subsequence", "slug": "longest-increasing-subsequence"},
-      {"id": 1143, "title": "Longest Common Subsequence", "slug": "longest-common-subsequence"},
-      {"id": 139, "title": "Word Break", "slug": "word-break"}
+      {"id": 198, "title": "House Robber", "slug": "house-robber", "hint": "At each house: rob it plus the best from two back, or skip it."},
+      {"id": 322, "title": "Coin Change", "slug": "coin-change", "hint": "The best for an amount comes from the best for that amount minus one coin."},
+      {"id": 300, "title": "Longest Increasing Subsequence", "slug": "longest-increasing-subsequence", "hint": "For each number, which earlier results can it extend?"},
+      {"id": 1143, "title": "Longest Common Subsequence", "slug": "longest-common-subsequence", "hint": "If the last letters match, use them. If not, drop one from either string."},
+      {"id": 139, "title": "Word Break", "slug": "word-break", "hint": "Can the first i letters be split? Look for a word that ends there."}
     ],
     "Hard": [
-      {"id": 312, "title": "Burst Balloons", "slug": "burst-balloons"},
-      {"id": 115, "title": "Distinct Subsequences", "slug": "distinct-subsequences"},
-      {"id": 123, "title": "Best Time to Buy and Sell Stock III", "slug": "best-time-to-buy-and-sell-stock-iii"},
-      {"id": 329, "title": "Longest Increasing Path in a Matrix", "slug": "longest-increasing-path-in-a-matrix"},
-      {"id": 10, "title": "Regular Expression Matching", "slug": "regular-expression-matching"}
+      {"id": 312, "title": "Burst Balloons", "slug": "burst-balloons", "hint": "Think about which balloon bursts last, not first."},
+      {"id": 115, "title": "Distinct Subsequences", "slug": "distinct-subsequences", "hint": "When the letters match, you can use this one or skip it. Add both counts."},
+      {"id": 123, "title": "Best Time to Buy and Sell Stock III", "slug": "best-time-to-buy-and-sell-stock-iii", "hint": "Track the best balance after each step: buy, sell, buy again, sell again."},
+      {"id": 329, "title": "Longest Increasing Path in a Matrix", "slug": "longest-increasing-path-in-a-matrix", "hint": "The path from a cell never changes, so save it."},
+      {"id": 10, "title": "Regular Expression Matching", "slug": "regular-expression-matching", "hint": "A star means zero copies, or one more copy and stay on the same pattern."}
     ]
   },
   {
     "name": "Greedy",
+    "weight": 1,
     "tags": ["greedy"],
     "spot_it": "taking the best option right now never hurts you later (try to break that with a counterexample).",
     "Easy": [
-      {"id": 455, "title": "Assign Cookies", "slug": "assign-cookies"},
-      {"id": 860, "title": "Lemonade Change", "slug": "lemonade-change"},
-      {"id": 605, "title": "Can Place Flowers", "slug": "can-place-flowers"},
-      {"id": 680, "title": "Valid Palindrome II", "slug": "valid-palindrome-ii"},
-      {"id": 409, "title": "Longest Palindrome", "slug": "longest-palindrome"}
+      {"id": 455, "title": "Assign Cookies", "slug": "assign-cookies", "hint": "Sort both. Give each child the smallest cookie that's enough."},
+      {"id": 860, "title": "Lemonade Change", "slug": "lemonade-change", "hint": "When you have to give 15, which bills would you rather keep?"},
+      {"id": 605, "title": "Can Place Flowers", "slug": "can-place-flowers", "hint": "Plant as early as you can, and check both neighbors."},
+      {"id": 680, "title": "Valid Palindrome II", "slug": "valid-palindrome-ii", "hint": "At the first mismatch you have only two options."},
+      {"id": 409, "title": "Longest Palindrome", "slug": "longest-palindrome", "hint": "Every pair of letters can be used. What about the odd ones?"}
     ],
     "Medium": [
-      {"id": 55, "title": "Jump Game", "slug": "jump-game"},
-      {"id": 45, "title": "Jump Game II", "slug": "jump-game-ii"},
-      {"id": 134, "title": "Gas Station", "slug": "gas-station"},
-      {"id": 763, "title": "Partition Labels", "slug": "partition-labels"},
-      {"id": 678, "title": "Valid Parenthesis String", "slug": "valid-parenthesis-string"}
+      {"id": 55, "title": "Jump Game", "slug": "jump-game", "hint": "Track the farthest place you can reach."},
+      {"id": 45, "title": "Jump Game II", "slug": "jump-game-ii", "hint": "Think in ranges: everywhere you can reach with one jump, then with two."},
+      {"id": 134, "title": "Gas Station", "slug": "gas-station", "hint": "If you run out between A and B, could any station in between have worked?"},
+      {"id": 763, "title": "Partition Labels", "slug": "partition-labels", "hint": "A part can't end before the last appearance of every letter in it."},
+      {"id": 678, "title": "Valid Parenthesis String", "slug": "valid-parenthesis-string", "hint": "Track the lowest and highest number of open brackets possible."}
     ],
     "Hard": [
-      {"id": 135, "title": "Candy", "slug": "candy"},
-      {"id": 330, "title": "Patching Array", "slug": "patching-array"},
-      {"id": 321, "title": "Create Maximum Number", "slug": "create-maximum-number"},
-      {"id": 871, "title": "Minimum Number of Refueling Stops", "slug": "minimum-number-of-refueling-stops"},
-      {"id": 630, "title": "Course Schedule III", "slug": "course-schedule-iii"}
+      {"id": 135, "title": "Candy", "slug": "candy", "hint": "One pass for left neighbors, one for right."},
+      {"id": 330, "title": "Patching Array", "slug": "patching-array", "hint": "If you can make everything up to n, what does adding n + 1 give you?"},
+      {"id": 321, "title": "Create Maximum Number", "slug": "create-maximum-number", "hint": "Take the best i digits from one and k - i from the other, then merge."},
+      {"id": 871, "title": "Minimum Number of Refueling Stops", "slug": "minimum-number-of-refueling-stops", "hint": "Pass stations and remember their fuel. Refuel in hindsight, only when you run out."},
+      {"id": 630, "title": "Course Schedule III", "slug": "course-schedule-iii", "hint": "Sort by deadline. When you go over, drop the longest course so far."}
     ]
   },
   {
     "name": "Intervals",
+    "weight": 1,
     "tags": ["array", "sorting", "ordered-set"],
     "spot_it": "the input is start/end pairs that can overlap. Sorting by start or end is usually step one.",
     "Easy": [
-      {"id": 228, "title": "Summary Ranges", "slug": "summary-ranges"},
-      {"id": 2446, "title": "Determine if Two Events Have Conflict", "slug": "determine-if-two-events-have-conflict"},
-      {"id": 1893, "title": "Check if All the Integers in a Range Are Covered", "slug": "check-if-all-the-integers-in-a-range-are-covered"},
-      {"id": 2848, "title": "Points That Intersect With Cars", "slug": "points-that-intersect-with-cars"}
+      {"id": 228, "title": "Summary Ranges", "slug": "summary-ranges", "hint": "A range ends where the next number isn't one more."},
+      {"id": 2446, "title": "Determine if Two Events Have Conflict", "slug": "determine-if-two-events-have-conflict", "hint": "When do two intervals NOT overlap? Flip that."},
+      {"id": 1893, "title": "Check if All the Integers in a Range Are Covered", "slug": "check-if-all-the-integers-in-a-range-are-covered", "hint": "The numbers only go to 50, so you can check each one."},
+      {"id": 2848, "title": "Points That Intersect With Cars", "slug": "points-that-intersect-with-cars", "hint": "Mark covered points, or sort and merge."}
     ],
     "Medium": [
-      {"id": 56, "title": "Merge Intervals", "slug": "merge-intervals"},
-      {"id": 57, "title": "Insert Interval", "slug": "insert-interval"},
-      {"id": 435, "title": "Non-overlapping Intervals", "slug": "non-overlapping-intervals"},
-      {"id": 452, "title": "Minimum Number of Arrows to Burst Balloons", "slug": "minimum-number-of-arrows-to-burst-balloons"},
-      {"id": 986, "title": "Interval List Intersections", "slug": "interval-list-intersections"}
+      {"id": 56, "title": "Merge Intervals", "slug": "merge-intervals", "hint": "After sorting by start, you only need to compare with the last merged one."},
+      {"id": 57, "title": "Insert Interval", "slug": "insert-interval", "hint": "Three phases: before, overlapping, after."},
+      {"id": 435, "title": "Non-overlapping Intervals", "slug": "non-overlapping-intervals", "hint": "Sort by end. Keeping the one that ends first leaves the most room."},
+      {"id": 452, "title": "Minimum Number of Arrows to Burst Balloons", "slug": "minimum-number-of-arrows-to-burst-balloons", "hint": "Shoot at the end of the first balloon. Which others does that hit?"},
+      {"id": 986, "title": "Interval List Intersections", "slug": "interval-list-intersections", "hint": "Move past whichever interval ends first."}
     ],
     "Hard": [
-      {"id": 1851, "title": "Minimum Interval to Include Each Query", "slug": "minimum-interval-to-include-each-query"},
-      {"id": 352, "title": "Data Stream as Disjoint Intervals", "slug": "data-stream-as-disjoint-intervals"},
-      {"id": 757, "title": "Set Intersection Size At Least Two", "slug": "set-intersection-size-at-least-two"},
-      {"id": 715, "title": "Range Module", "slug": "range-module"},
-      {"id": 2589, "title": "Minimum Time to Complete All Tasks", "slug": "minimum-time-to-complete-all-tasks"}
+      {"id": 1851, "title": "Minimum Interval to Include Each Query", "slug": "minimum-interval-to-include-each-query", "hint": "Sort the queries too, and answer them as intervals open and close."},
+      {"id": 352, "title": "Data Stream as Disjoint Intervals", "slug": "data-stream-as-disjoint-intervals", "hint": "A new number can touch only its nearest neighbor on each side."},
+      {"id": 757, "title": "Set Intersection Size At Least Two", "slug": "set-intersection-size-at-least-two", "hint": "Sort by end and pick the latest points you can."},
+      {"id": 715, "title": "Range Module", "slug": "range-module", "hint": "Keep disjoint sorted ranges and find where the new edges land."},
+      {"id": 2589, "title": "Minimum Time to Complete All Tasks", "slug": "minimum-time-to-complete-all-tasks", "hint": "Sort by end time, and run each task as late as possible."}
     ]
   },
   {
     "name": "Math & Geometry",
+    "weight": 1,
     "tags": ["math", "geometry", "matrix"],
     "spot_it": "there's a rule in the digits, coordinates or grid that saves you from simulating everything.",
     "Easy": [
-      {"id": 202, "title": "Happy Number", "slug": "happy-number"},
-      {"id": 66, "title": "Plus One", "slug": "plus-one"},
-      {"id": 9, "title": "Palindrome Number", "slug": "palindrome-number"},
-      {"id": 13, "title": "Roman to Integer", "slug": "roman-to-integer"},
-      {"id": 1071, "title": "Greatest Common Divisor of Strings", "slug": "greatest-common-divisor-of-strings"}
+      {"id": 202, "title": "Happy Number", "slug": "happy-number", "hint": "The sequence either reaches 1 or repeats. How do you detect a repeat?"},
+      {"id": 66, "title": "Plus One", "slug": "plus-one", "hint": "Only nines keep the carry going."},
+      {"id": 9, "title": "Palindrome Number", "slug": "palindrome-number", "hint": "You only need to reverse half of the digits."},
+      {"id": 13, "title": "Roman to Integer", "slug": "roman-to-integer", "hint": "A smaller symbol before a larger one is subtracted."},
+      {"id": 1071, "title": "Greatest Common Divisor of Strings", "slug": "greatest-common-divisor-of-strings", "hint": "If a common divisor exists, joining the strings in either order gives the same result."}
     ],
     "Medium": [
-      {"id": 48, "title": "Rotate Image", "slug": "rotate-image"},
-      {"id": 54, "title": "Spiral Matrix", "slug": "spiral-matrix"},
-      {"id": 73, "title": "Set Matrix Zeroes", "slug": "set-matrix-zeroes"},
-      {"id": 50, "title": "Pow(x, n)", "slug": "powx-n"},
-      {"id": 43, "title": "Multiply Strings", "slug": "multiply-strings"}
+      {"id": 48, "title": "Rotate Image", "slug": "rotate-image", "hint": "Try a transpose and see what's left to do."},
+      {"id": 54, "title": "Spiral Matrix", "slug": "spiral-matrix", "hint": "Keep four borders and pull each one in after using it."},
+      {"id": 73, "title": "Set Matrix Zeroes", "slug": "set-matrix-zeroes", "hint": "The first row and column can hold your markers."},
+      {"id": 50, "title": "Pow(x, n)", "slug": "powx-n", "hint": "You can square your way there. What about negative n?"},
+      {"id": 43, "title": "Multiply Strings", "slug": "multiply-strings", "hint": "Digit i times digit j always lands in positions i + j and i + j + 1."}
     ],
     "Hard": [
-      {"id": 149, "title": "Max Points on a Line", "slug": "max-points-on-a-line"},
-      {"id": 273, "title": "Integer to English Words", "slug": "integer-to-english-words"},
-      {"id": 233, "title": "Number of Digit One", "slug": "number-of-digit-one"},
-      {"id": 335, "title": "Self Crossing", "slug": "self-crossing"},
-      {"id": 587, "title": "Erect the Fence", "slug": "erect-the-fence"}
+      {"id": 149, "title": "Max Points on a Line", "slug": "max-points-on-a-line", "hint": "Fix one point and group the others by slope."},
+      {"id": 273, "title": "Integer to English Words", "slug": "integer-to-english-words", "hint": "Solve it for numbers under 1000, then repeat for each group of three digits."},
+      {"id": 233, "title": "Number of Digit One", "slug": "number-of-digit-one", "hint": "Count one digit position at a time, using the digits above and below it."},
+      {"id": 335, "title": "Self Crossing", "slug": "self-crossing", "hint": "A line can only be crossed by the ones 3, 4 or 5 steps later."},
+      {"id": 587, "title": "Erect the Fence", "slug": "erect-the-fence", "hint": "Build the lower and upper edges of the hull, and keep points that lie on a line."}
     ]
   },
   {
     "name": "Bit Manipulation",
+    "weight": 1,
     "tags": ["bit-manipulation"],
     "spot_it": "things cancel in pairs, or a small set of yes/no choices fits in one integer.",
     "Easy": [
-      {"id": 136, "title": "Single Number", "slug": "single-number"},
-      {"id": 191, "title": "Number of 1 Bits", "slug": "number-of-1-bits"},
-      {"id": 338, "title": "Counting Bits", "slug": "counting-bits"},
-      {"id": 190, "title": "Reverse Bits", "slug": "reverse-bits"},
-      {"id": 268, "title": "Missing Number", "slug": "missing-number"}
+      {"id": 136, "title": "Single Number", "slug": "single-number", "hint": "What is a number XOR itself?"},
+      {"id": 191, "title": "Number of 1 Bits", "slug": "number-of-1-bits", "hint": "n & (n - 1) clears the lowest set bit."},
+      {"id": 338, "title": "Counting Bits", "slug": "counting-bits", "hint": "How does i relate to i divided by 2?"},
+      {"id": 190, "title": "Reverse Bits", "slug": "reverse-bits", "hint": "Take bits off one end and push them onto the other."},
+      {"id": 268, "title": "Missing Number", "slug": "missing-number", "hint": "XOR the indexes and the values. What doesn't cancel?"}
     ],
     "Medium": [
-      {"id": 137, "title": "Single Number II", "slug": "single-number-ii"},
-      {"id": 371, "title": "Sum of Two Integers", "slug": "sum-of-two-integers"},
-      {"id": 260, "title": "Single Number III", "slug": "single-number-iii"},
-      {"id": 201, "title": "Bitwise AND of Numbers Range", "slug": "bitwise-and-of-numbers-range"},
-      {"id": 421, "title": "Maximum XOR of Two Numbers in an Array", "slug": "maximum-xor-of-two-numbers-in-an-array"}
+      {"id": 137, "title": "Single Number II", "slug": "single-number-ii", "hint": "Count each bit position. What does the count modulo 3 tell you?"},
+      {"id": 371, "title": "Sum of Two Integers", "slug": "sum-of-two-integers", "hint": "XOR adds without carrying. Which operation finds the carries?"},
+      {"id": 260, "title": "Single Number III", "slug": "single-number-iii", "hint": "XOR everything, then use one set bit to split the numbers into two groups."},
+      {"id": 201, "title": "Bitwise AND of Numbers Range", "slug": "bitwise-and-of-numbers-range", "hint": "Only the common leading bits of both ends survive."},
+      {"id": 421, "title": "Maximum XOR of Two Numbers in an Array", "slug": "maximum-xor-of-two-numbers-in-an-array", "hint": "Build the answer from the top bit down, and check whether each 1 is possible."}
     ],
     "Hard": [
-      {"id": 847, "title": "Shortest Path Visiting All Nodes", "slug": "shortest-path-visiting-all-nodes"},
-      {"id": 1707, "title": "Maximum XOR With an Element From Array", "slug": "maximum-xor-with-an-element-from-array"},
-      {"id": 1178, "title": "Number of Valid Words for Each Puzzle", "slug": "number-of-valid-words-for-each-puzzle"},
-      {"id": 1542, "title": "Find Longest Awesome Substring", "slug": "find-longest-awesome-substring"},
-      {"id": 1611, "title": "Minimum One Bit Operations to Make Integers Zero", "slug": "minimum-one-bit-operations-to-make-integers-zero"}
+      {"id": 847, "title": "Shortest Path Visiting All Nodes", "slug": "shortest-path-visiting-all-nodes", "hint": "The state is where you are plus which nodes you've visited."},
+      {"id": 1707, "title": "Maximum XOR With an Element From Array", "slug": "maximum-xor-with-an-element-from-array", "hint": "Sort the queries by limit, so you only add numbers that are allowed."},
+      {"id": 1178, "title": "Number of Valid Words for Each Puzzle", "slug": "number-of-valid-words-for-each-puzzle", "hint": "A word is a 26-bit mask, and a puzzle has only 7 letters. Go through its subsets."},
+      {"id": 1542, "title": "Find Longest Awesome Substring", "slug": "find-longest-awesome-substring", "hint": "Only whether each digit's count is odd or even matters. How many can be odd?"},
+      {"id": 1611, "title": "Minimum One Bit Operations to Make Integers Zero", "slug": "minimum-one-bit-operations-to-make-integers-zero", "hint": "How many steps does a single set bit take? The rest of the number undoes some of them."}
     ]
   }
 ]
