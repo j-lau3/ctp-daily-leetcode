@@ -1,5 +1,31 @@
 [
   {
+    "name": "Arrays & Hashing",
+    "tags": ["array", "hash-table", "string"],
+    "spot_it": "you keep asking \"have I seen this before?\" or \"how many of these are there?\"",
+    "Easy": [
+      {"id": 1, "title": "Two Sum", "slug": "two-sum"},
+      {"id": 217, "title": "Contains Duplicate", "slug": "contains-duplicate"},
+      {"id": 242, "title": "Valid Anagram", "slug": "valid-anagram"},
+      {"id": 169, "title": "Majority Element", "slug": "majority-element"},
+      {"id": 205, "title": "Isomorphic Strings", "slug": "isomorphic-strings"}
+    ],
+    "Medium": [
+      {"id": 49, "title": "Group Anagrams", "slug": "group-anagrams"},
+      {"id": 347, "title": "Top K Frequent Elements", "slug": "top-k-frequent-elements"},
+      {"id": 238, "title": "Product of Array Except Self", "slug": "product-of-array-except-self"},
+      {"id": 128, "title": "Longest Consecutive Sequence", "slug": "longest-consecutive-sequence"},
+      {"id": 36, "title": "Valid Sudoku", "slug": "valid-sudoku"}
+    ],
+    "Hard": [
+      {"id": 41, "title": "First Missing Positive", "slug": "first-missing-positive"},
+      {"id": 381, "title": "Insert Delete GetRandom O(1) - Duplicates allowed", "slug": "insert-delete-getrandom-o1-duplicates-allowed"},
+      {"id": 1224, "title": "Maximum Equal Frequency", "slug": "maximum-equal-frequency"},
+      {"id": 336, "title": "Palindrome Pairs", "slug": "palindrome-pairs"},
+      {"id": 1074, "title": "Number of Submatrices That Sum to Target", "slug": "number-of-submatrices-that-sum-to-target"}
+    ]
+  },
+  {
     "name": "Two Pointers",
     "tags": ["two-pointers"],
     "spot_it": "the input is sorted (or can be), and you're comparing or pairing items from two positions.",
@@ -12,8 +38,8 @@
     ],
     "Medium": [
       {"id": 167, "title": "Two Sum II - Input Array Is Sorted", "slug": "two-sum-ii-input-array-is-sorted"},
-      {"id": 11, "title": "Container With Most Water", "slug": "container-with-most-water"},
       {"id": 15, "title": "3Sum", "slug": "3sum"},
+      {"id": 11, "title": "Container With Most Water", "slug": "container-with-most-water"},
       {"id": 75, "title": "Sort Colors", "slug": "sort-colors"},
       {"id": 16, "title": "3Sum Closest", "slug": "3sum-closest"}
     ],
@@ -23,58 +49,6 @@
       {"id": 1793, "title": "Maximum Score of a Good Subarray", "slug": "maximum-score-of-a-good-subarray"},
       {"id": 2193, "title": "Minimum Number of Moves to Make Palindrome", "slug": "minimum-number-of-moves-to-make-palindrome"},
       {"id": 719, "title": "Find K-th Smallest Pair Distance", "slug": "find-k-th-smallest-pair-distance"}
-    ]
-  },
-  {
-    "name": "Binary Search",
-    "tags": ["binary-search"],
-    "spot_it": "the data is sorted, or you can guess an answer and check whether to go higher or lower.",
-    "Easy": [
-      {"id": 704, "title": "Binary Search", "slug": "binary-search"},
-      {"id": 35, "title": "Search Insert Position", "slug": "search-insert-position"},
-      {"id": 278, "title": "First Bad Version", "slug": "first-bad-version"},
-      {"id": 69, "title": "Sqrt(x)", "slug": "sqrtx"},
-      {"id": 374, "title": "Guess Number Higher or Lower", "slug": "guess-number-higher-or-lower"}
-    ],
-    "Medium": [
-      {"id": 33, "title": "Search in Rotated Sorted Array", "slug": "search-in-rotated-sorted-array"},
-      {"id": 153, "title": "Find Minimum in Rotated Sorted Array", "slug": "find-minimum-in-rotated-sorted-array"},
-      {"id": 875, "title": "Koko Eating Bananas", "slug": "koko-eating-bananas"},
-      {"id": 1011, "title": "Capacity To Ship Packages Within D Days", "slug": "capacity-to-ship-packages-within-d-days"},
-      {"id": 74, "title": "Search a 2D Matrix", "slug": "search-a-2d-matrix"}
-    ],
-    "Hard": [
-      {"id": 4, "title": "Median of Two Sorted Arrays", "slug": "median-of-two-sorted-arrays"},
-      {"id": 410, "title": "Split Array Largest Sum", "slug": "split-array-largest-sum"},
-      {"id": 154, "title": "Find Minimum in Rotated Sorted Array II", "slug": "find-minimum-in-rotated-sorted-array-ii"},
-      {"id": 1095, "title": "Find in Mountain Array", "slug": "find-in-mountain-array"},
-      {"id": 2141, "title": "Maximum Running Time of N Computers", "slug": "maximum-running-time-of-n-computers"}
-    ]
-  },
-  {
-    "name": "Hash Table",
-    "tags": ["hash-table"],
-    "spot_it": "you keep asking \"have I seen this before?\" or \"how many of these are there?\"",
-    "Easy": [
-      {"id": 1, "title": "Two Sum", "slug": "two-sum"},
-      {"id": 242, "title": "Valid Anagram", "slug": "valid-anagram"},
-      {"id": 217, "title": "Contains Duplicate", "slug": "contains-duplicate"},
-      {"id": 383, "title": "Ransom Note", "slug": "ransom-note"},
-      {"id": 205, "title": "Isomorphic Strings", "slug": "isomorphic-strings"}
-    ],
-    "Medium": [
-      {"id": 49, "title": "Group Anagrams", "slug": "group-anagrams"},
-      {"id": 128, "title": "Longest Consecutive Sequence", "slug": "longest-consecutive-sequence"},
-      {"id": 560, "title": "Subarray Sum Equals K", "slug": "subarray-sum-equals-k"},
-      {"id": 36, "title": "Valid Sudoku", "slug": "valid-sudoku"},
-      {"id": 380, "title": "Insert Delete GetRandom O(1)", "slug": "insert-delete-getrandom-o1"}
-    ],
-    "Hard": [
-      {"id": 41, "title": "First Missing Positive", "slug": "first-missing-positive"},
-      {"id": 381, "title": "Insert Delete GetRandom O(1) - Duplicates allowed", "slug": "insert-delete-getrandom-o1-duplicates-allowed"},
-      {"id": 149, "title": "Max Points on a Line", "slug": "max-points-on-a-line"},
-      {"id": 1224, "title": "Maximum Equal Frequency", "slug": "maximum-equal-frequency"},
-      {"id": 336, "title": "Palindrome Pairs", "slug": "palindrome-pairs"}
     ]
   },
   {
@@ -90,9 +64,9 @@
     ],
     "Medium": [
       {"id": 3, "title": "Longest Substring Without Repeating Characters", "slug": "longest-substring-without-repeating-characters"},
-      {"id": 209, "title": "Minimum Size Subarray Sum", "slug": "minimum-size-subarray-sum"},
       {"id": 424, "title": "Longest Repeating Character Replacement", "slug": "longest-repeating-character-replacement"},
       {"id": 567, "title": "Permutation in String", "slug": "permutation-in-string"},
+      {"id": 209, "title": "Minimum Size Subarray Sum", "slug": "minimum-size-subarray-sum"},
       {"id": 1004, "title": "Max Consecutive Ones III", "slug": "max-consecutive-ones-iii"}
     ],
     "Hard": [
@@ -106,7 +80,7 @@
   {
     "name": "Stack",
     "tags": ["stack"],
-    "spot_it": "the most recent thing you haven't dealt with is the next one you need: nesting, undo, matching pairs.",
+    "spot_it": "the most recent thing you haven't dealt with is the next one you need: nesting, undo, next greater.",
     "Easy": [
       {"id": 20, "title": "Valid Parentheses", "slug": "valid-parentheses"},
       {"id": 232, "title": "Implement Queue using Stacks", "slug": "implement-queue-using-stacks"},
@@ -117,9 +91,9 @@
     "Medium": [
       {"id": 155, "title": "Min Stack", "slug": "min-stack"},
       {"id": 150, "title": "Evaluate Reverse Polish Notation", "slug": "evaluate-reverse-polish-notation"},
-      {"id": 394, "title": "Decode String", "slug": "decode-string"},
-      {"id": 71, "title": "Simplify Path", "slug": "simplify-path"},
-      {"id": 735, "title": "Asteroid Collision", "slug": "asteroid-collision"}
+      {"id": 739, "title": "Daily Temperatures", "slug": "daily-temperatures"},
+      {"id": 853, "title": "Car Fleet", "slug": "car-fleet"},
+      {"id": 394, "title": "Decode String", "slug": "decode-string"}
     ],
     "Hard": [
       {"id": 84, "title": "Largest Rectangle in Histogram", "slug": "largest-rectangle-in-histogram"},
@@ -130,29 +104,29 @@
     ]
   },
   {
-    "name": "Tree DFS",
-    "tags": ["depth-first-search"],
-    "spot_it": "the answer for a node can be built from the answers of its children.",
+    "name": "Binary Search",
+    "tags": ["binary-search"],
+    "spot_it": "the data is sorted, or you can guess an answer and check whether to go higher or lower.",
     "Easy": [
-      {"id": 104, "title": "Maximum Depth of Binary Tree", "slug": "maximum-depth-of-binary-tree"},
-      {"id": 226, "title": "Invert Binary Tree", "slug": "invert-binary-tree"},
-      {"id": 543, "title": "Diameter of Binary Tree", "slug": "diameter-of-binary-tree"},
-      {"id": 101, "title": "Symmetric Tree", "slug": "symmetric-tree"},
-      {"id": 112, "title": "Path Sum", "slug": "path-sum"}
+      {"id": 704, "title": "Binary Search", "slug": "binary-search"},
+      {"id": 35, "title": "Search Insert Position", "slug": "search-insert-position"},
+      {"id": 278, "title": "First Bad Version", "slug": "first-bad-version"},
+      {"id": 69, "title": "Sqrt(x)", "slug": "sqrtx"},
+      {"id": 374, "title": "Guess Number Higher or Lower", "slug": "guess-number-higher-or-lower"}
     ],
     "Medium": [
-      {"id": 236, "title": "Lowest Common Ancestor of a Binary Tree", "slug": "lowest-common-ancestor-of-a-binary-tree"},
-      {"id": 98, "title": "Validate Binary Search Tree", "slug": "validate-binary-search-tree"},
-      {"id": 199, "title": "Binary Tree Right Side View", "slug": "binary-tree-right-side-view"},
-      {"id": 1448, "title": "Count Good Nodes in Binary Tree", "slug": "count-good-nodes-in-binary-tree"},
-      {"id": 437, "title": "Path Sum III", "slug": "path-sum-iii"}
+      {"id": 74, "title": "Search a 2D Matrix", "slug": "search-a-2d-matrix"},
+      {"id": 875, "title": "Koko Eating Bananas", "slug": "koko-eating-bananas"},
+      {"id": 153, "title": "Find Minimum in Rotated Sorted Array", "slug": "find-minimum-in-rotated-sorted-array"},
+      {"id": 33, "title": "Search in Rotated Sorted Array", "slug": "search-in-rotated-sorted-array"},
+      {"id": 981, "title": "Time Based Key-Value Store", "slug": "time-based-key-value-store"}
     ],
     "Hard": [
-      {"id": 124, "title": "Binary Tree Maximum Path Sum", "slug": "binary-tree-maximum-path-sum"},
-      {"id": 297, "title": "Serialize and Deserialize Binary Tree", "slug": "serialize-and-deserialize-binary-tree"},
-      {"id": 968, "title": "Binary Tree Cameras", "slug": "binary-tree-cameras"},
-      {"id": 834, "title": "Sum of Distances in Tree", "slug": "sum-of-distances-in-tree"},
-      {"id": 987, "title": "Vertical Order Traversal of a Binary Tree", "slug": "vertical-order-traversal-of-a-binary-tree"}
+      {"id": 4, "title": "Median of Two Sorted Arrays", "slug": "median-of-two-sorted-arrays"},
+      {"id": 410, "title": "Split Array Largest Sum", "slug": "split-array-largest-sum"},
+      {"id": 154, "title": "Find Minimum in Rotated Sorted Array II", "slug": "find-minimum-in-rotated-sorted-array-ii"},
+      {"id": 1095, "title": "Find in Mountain Array", "slug": "find-in-mountain-array"},
+      {"id": 2141, "title": "Maximum Running Time of N Computers", "slug": "maximum-running-time-of-n-computers"}
     ]
   },
   {
@@ -167,11 +141,11 @@
       {"id": 160, "title": "Intersection of Two Linked Lists", "slug": "intersection-of-two-linked-lists"}
     ],
     "Medium": [
-      {"id": 19, "title": "Remove Nth Node From End of List", "slug": "remove-nth-node-from-end-of-list"},
       {"id": 143, "title": "Reorder List", "slug": "reorder-list"},
+      {"id": 19, "title": "Remove Nth Node From End of List", "slug": "remove-nth-node-from-end-of-list"},
+      {"id": 138, "title": "Copy List with Random Pointer", "slug": "copy-list-with-random-pointer"},
       {"id": 2, "title": "Add Two Numbers", "slug": "add-two-numbers"},
-      {"id": 146, "title": "LRU Cache", "slug": "lru-cache"},
-      {"id": 138, "title": "Copy List with Random Pointer", "slug": "copy-list-with-random-pointer"}
+      {"id": 146, "title": "LRU Cache", "slug": "lru-cache"}
     ],
     "Hard": [
       {"id": 23, "title": "Merge k Sorted Lists", "slug": "merge-k-sorted-lists"},
@@ -182,59 +156,56 @@
     ]
   },
   {
-    "name": "Prefix Sum",
-    "tags": ["prefix-sum"],
-    "spot_it": "you need sums over many ranges, or a subarray that adds up to a target.",
+    "name": "Trees",
+    "tags": ["tree", "binary-tree"],
+    "spot_it": "the answer for a node can be built from the answers of its children.",
     "Easy": [
-      {"id": 1480, "title": "Running Sum of 1d Array", "slug": "running-sum-of-1d-array"},
-      {"id": 724, "title": "Find Pivot Index", "slug": "find-pivot-index"},
-      {"id": 303, "title": "Range Sum Query - Immutable", "slug": "range-sum-query-immutable"},
-      {"id": 1732, "title": "Find the Highest Altitude", "slug": "find-the-highest-altitude"},
-      {"id": 2485, "title": "Find the Pivot Integer", "slug": "find-the-pivot-integer"}
+      {"id": 226, "title": "Invert Binary Tree", "slug": "invert-binary-tree"},
+      {"id": 104, "title": "Maximum Depth of Binary Tree", "slug": "maximum-depth-of-binary-tree"},
+      {"id": 543, "title": "Diameter of Binary Tree", "slug": "diameter-of-binary-tree"},
+      {"id": 110, "title": "Balanced Binary Tree", "slug": "balanced-binary-tree"},
+      {"id": 100, "title": "Same Tree", "slug": "same-tree"}
     ],
     "Medium": [
-      {"id": 238, "title": "Product of Array Except Self", "slug": "product-of-array-except-self"},
-      {"id": 304, "title": "Range Sum Query 2D - Immutable", "slug": "range-sum-query-2d-immutable"},
-      {"id": 525, "title": "Contiguous Array", "slug": "contiguous-array"},
-      {"id": 974, "title": "Subarray Sums Divisible by K", "slug": "subarray-sums-divisible-by-k"},
-      {"id": 523, "title": "Continuous Subarray Sum", "slug": "continuous-subarray-sum"}
+      {"id": 235, "title": "Lowest Common Ancestor of a Binary Search Tree", "slug": "lowest-common-ancestor-of-a-binary-search-tree"},
+      {"id": 102, "title": "Binary Tree Level Order Traversal", "slug": "binary-tree-level-order-traversal"},
+      {"id": 199, "title": "Binary Tree Right Side View", "slug": "binary-tree-right-side-view"},
+      {"id": 1448, "title": "Count Good Nodes in Binary Tree", "slug": "count-good-nodes-in-binary-tree"},
+      {"id": 98, "title": "Validate Binary Search Tree", "slug": "validate-binary-search-tree"}
     ],
     "Hard": [
-      {"id": 862, "title": "Shortest Subarray with Sum at Least K", "slug": "shortest-subarray-with-sum-at-least-k"},
-      {"id": 1889, "title": "Minimum Space Wasted From Packaging", "slug": "minimum-space-wasted-from-packaging"},
-      {"id": 1074, "title": "Number of Submatrices That Sum to Target", "slug": "number-of-submatrices-that-sum-to-target"},
-      {"id": 363, "title": "Max Sum of Rectangle No Larger Than K", "slug": "max-sum-of-rectangle-no-larger-than-k"},
-      {"id": 995, "title": "Minimum Number of K Consecutive Bit Flips", "slug": "minimum-number-of-k-consecutive-bit-flips"}
+      {"id": 124, "title": "Binary Tree Maximum Path Sum", "slug": "binary-tree-maximum-path-sum"},
+      {"id": 297, "title": "Serialize and Deserialize Binary Tree", "slug": "serialize-and-deserialize-binary-tree"},
+      {"id": 968, "title": "Binary Tree Cameras", "slug": "binary-tree-cameras"},
+      {"id": 834, "title": "Sum of Distances in Tree", "slug": "sum-of-distances-in-tree"},
+      {"id": 987, "title": "Vertical Order Traversal of a Binary Tree", "slug": "vertical-order-traversal-of-a-binary-tree"}
     ]
   },
   {
-    "name": "Graphs",
-    "tags": ["graph", "breadth-first-search", "depth-first-search"],
-    "spot_it": "things are connected to other things: grids, networks, prerequisites, fewest steps.",
+    "name": "Tries",
+    "tags": ["trie"],
+    "spot_it": "many words share prefixes, and you keep looking things up by how they start.",
     "Easy": [
-      {"id": 733, "title": "Flood Fill", "slug": "flood-fill"},
-      {"id": 463, "title": "Island Perimeter", "slug": "island-perimeter"},
-      {"id": 1971, "title": "Find if Path Exists in Graph", "slug": "find-if-path-exists-in-graph"},
-      {"id": 997, "title": "Find the Town Judge", "slug": "find-the-town-judge"},
-      {"id": 1791, "title": "Find Center of Star Graph", "slug": "find-center-of-star-graph"}
+      {"id": 14, "title": "Longest Common Prefix", "slug": "longest-common-prefix"},
+      {"id": 3042, "title": "Count Prefix and Suffix Pairs I", "slug": "count-prefix-and-suffix-pairs-i"}
     ],
     "Medium": [
-      {"id": 200, "title": "Number of Islands", "slug": "number-of-islands"},
-      {"id": 994, "title": "Rotting Oranges", "slug": "rotting-oranges"},
-      {"id": 207, "title": "Course Schedule", "slug": "course-schedule"},
-      {"id": 417, "title": "Pacific Atlantic Water Flow", "slug": "pacific-atlantic-water-flow"},
-      {"id": 133, "title": "Clone Graph", "slug": "clone-graph"}
+      {"id": 208, "title": "Implement Trie (Prefix Tree)", "slug": "implement-trie-prefix-tree"},
+      {"id": 211, "title": "Design Add and Search Words Data Structure", "slug": "design-add-and-search-words-data-structure"},
+      {"id": 648, "title": "Replace Words", "slug": "replace-words"},
+      {"id": 677, "title": "Map Sum Pairs", "slug": "map-sum-pairs"},
+      {"id": 1268, "title": "Search Suggestions System", "slug": "search-suggestions-system"}
     ],
     "Hard": [
-      {"id": 127, "title": "Word Ladder", "slug": "word-ladder"},
-      {"id": 815, "title": "Bus Routes", "slug": "bus-routes"},
-      {"id": 329, "title": "Longest Increasing Path in a Matrix", "slug": "longest-increasing-path-in-a-matrix"},
-      {"id": 1293, "title": "Shortest Path in a Grid with Obstacles Elimination", "slug": "shortest-path-in-a-grid-with-obstacles-elimination"},
-      {"id": 827, "title": "Making A Large Island", "slug": "making-a-large-island"}
+      {"id": 212, "title": "Word Search II", "slug": "word-search-ii"},
+      {"id": 472, "title": "Concatenated Words", "slug": "concatenated-words"},
+      {"id": 745, "title": "Prefix and Suffix Search", "slug": "prefix-and-suffix-search"},
+      {"id": 1032, "title": "Stream of Characters", "slug": "stream-of-characters"},
+      {"id": 2416, "title": "Sum of Prefix Scores of Strings", "slug": "sum-of-prefix-scores-of-strings"}
     ]
   },
   {
-    "name": "Heap",
+    "name": "Heap / Priority Queue",
     "tags": ["heap-priority-queue"],
     "spot_it": "you repeatedly need the largest, smallest or top K while the data keeps changing.",
     "Easy": [
@@ -245,10 +216,10 @@
       {"id": 2558, "title": "Take Gifts From the Richest Pile", "slug": "take-gifts-from-the-richest-pile"}
     ],
     "Medium": [
-      {"id": 215, "title": "Kth Largest Element in an Array", "slug": "kth-largest-element-in-an-array"},
-      {"id": 347, "title": "Top K Frequent Elements", "slug": "top-k-frequent-elements"},
       {"id": 973, "title": "K Closest Points to Origin", "slug": "k-closest-points-to-origin"},
+      {"id": 215, "title": "Kth Largest Element in an Array", "slug": "kth-largest-element-in-an-array"},
       {"id": 621, "title": "Task Scheduler", "slug": "task-scheduler"},
+      {"id": 355, "title": "Design Twitter", "slug": "design-twitter"},
       {"id": 767, "title": "Reorganize String", "slug": "reorganize-string"}
     ],
     "Hard": [
@@ -270,17 +241,69 @@
     ],
     "Medium": [
       {"id": 78, "title": "Subsets", "slug": "subsets"},
-      {"id": 46, "title": "Permutations", "slug": "permutations"},
       {"id": 39, "title": "Combination Sum", "slug": "combination-sum"},
-      {"id": 22, "title": "Generate Parentheses", "slug": "generate-parentheses"},
-      {"id": 79, "title": "Word Search", "slug": "word-search"}
+      {"id": 46, "title": "Permutations", "slug": "permutations"},
+      {"id": 79, "title": "Word Search", "slug": "word-search"},
+      {"id": 131, "title": "Palindrome Partitioning", "slug": "palindrome-partitioning"}
     ],
     "Hard": [
       {"id": 51, "title": "N-Queens", "slug": "n-queens"},
       {"id": 37, "title": "Sudoku Solver", "slug": "sudoku-solver"},
       {"id": 980, "title": "Unique Paths III", "slug": "unique-paths-iii"},
       {"id": 301, "title": "Remove Invalid Parentheses", "slug": "remove-invalid-parentheses"},
-      {"id": 212, "title": "Word Search II", "slug": "word-search-ii"}
+      {"id": 282, "title": "Expression Add Operators", "slug": "expression-add-operators"}
+    ]
+  },
+  {
+    "name": "Graphs",
+    "tags": ["graph", "graph-theory", "breadth-first-search", "depth-first-search"],
+    "spot_it": "things are connected to other things: grids, networks, prerequisites, fewest steps.",
+    "Easy": [
+      {"id": 733, "title": "Flood Fill", "slug": "flood-fill"},
+      {"id": 463, "title": "Island Perimeter", "slug": "island-perimeter"},
+      {"id": 1971, "title": "Find if Path Exists in Graph", "slug": "find-if-path-exists-in-graph"},
+      {"id": 997, "title": "Find the Town Judge", "slug": "find-the-town-judge"},
+      {"id": 1791, "title": "Find Center of Star Graph", "slug": "find-center-of-star-graph"}
+    ],
+    "Medium": [
+      {"id": 200, "title": "Number of Islands", "slug": "number-of-islands"},
+      {"id": 994, "title": "Rotting Oranges", "slug": "rotting-oranges"},
+      {"id": 207, "title": "Course Schedule", "slug": "course-schedule"},
+      {"id": 417, "title": "Pacific Atlantic Water Flow", "slug": "pacific-atlantic-water-flow"},
+      {"id": 133, "title": "Clone Graph", "slug": "clone-graph"}
+    ],
+    "Hard": [
+      {"id": 127, "title": "Word Ladder", "slug": "word-ladder"},
+      {"id": 778, "title": "Swim in Rising Water", "slug": "swim-in-rising-water"},
+      {"id": 332, "title": "Reconstruct Itinerary", "slug": "reconstruct-itinerary"},
+      {"id": 815, "title": "Bus Routes", "slug": "bus-routes"},
+      {"id": 1857, "title": "Largest Color Value in a Directed Graph", "slug": "largest-color-value-in-a-directed-graph"}
+    ]
+  },
+  {
+    "name": "Dynamic Programming",
+    "tags": ["dynamic-programming"],
+    "spot_it": "you're counting ways or optimizing, and the same smaller subproblem keeps coming back.",
+    "Easy": [
+      {"id": 70, "title": "Climbing Stairs", "slug": "climbing-stairs"},
+      {"id": 746, "title": "Min Cost Climbing Stairs", "slug": "min-cost-climbing-stairs"},
+      {"id": 121, "title": "Best Time to Buy and Sell Stock", "slug": "best-time-to-buy-and-sell-stock"},
+      {"id": 118, "title": "Pascal's Triangle", "slug": "pascals-triangle"},
+      {"id": 1137, "title": "N-th Tribonacci Number", "slug": "n-th-tribonacci-number"}
+    ],
+    "Medium": [
+      {"id": 198, "title": "House Robber", "slug": "house-robber"},
+      {"id": 322, "title": "Coin Change", "slug": "coin-change"},
+      {"id": 300, "title": "Longest Increasing Subsequence", "slug": "longest-increasing-subsequence"},
+      {"id": 1143, "title": "Longest Common Subsequence", "slug": "longest-common-subsequence"},
+      {"id": 139, "title": "Word Break", "slug": "word-break"}
+    ],
+    "Hard": [
+      {"id": 312, "title": "Burst Balloons", "slug": "burst-balloons"},
+      {"id": 115, "title": "Distinct Subsequences", "slug": "distinct-subsequences"},
+      {"id": 123, "title": "Best Time to Buy and Sell Stock III", "slug": "best-time-to-buy-and-sell-stock-iii"},
+      {"id": 329, "title": "Longest Increasing Path in a Matrix", "slug": "longest-increasing-path-in-a-matrix"},
+      {"id": 10, "title": "Regular Expression Matching", "slug": "regular-expression-matching"}
     ]
   },
   {
@@ -299,7 +322,7 @@
       {"id": 45, "title": "Jump Game II", "slug": "jump-game-ii"},
       {"id": 134, "title": "Gas Station", "slug": "gas-station"},
       {"id": 763, "title": "Partition Labels", "slug": "partition-labels"},
-      {"id": 435, "title": "Non-overlapping Intervals", "slug": "non-overlapping-intervals"}
+      {"id": 678, "title": "Valid Parenthesis String", "slug": "valid-parenthesis-string"}
     ],
     "Hard": [
       {"id": 135, "title": "Candy", "slug": "candy"},
@@ -310,29 +333,80 @@
     ]
   },
   {
-    "name": "Dynamic Programming",
-    "tags": ["dynamic-programming"],
-    "spot_it": "you're counting ways or optimizing, and the same smaller subproblem keeps coming back.",
+    "name": "Intervals",
+    "tags": ["array", "sorting", "ordered-set"],
+    "spot_it": "the input is start/end pairs that can overlap. Sorting by start or end is usually step one.",
     "Easy": [
-      {"id": 70, "title": "Climbing Stairs", "slug": "climbing-stairs"},
-      {"id": 746, "title": "Min Cost Climbing Stairs", "slug": "min-cost-climbing-stairs"},
-      {"id": 121, "title": "Best Time to Buy and Sell Stock", "slug": "best-time-to-buy-and-sell-stock"},
-      {"id": 118, "title": "Pascal's Triangle", "slug": "pascals-triangle"},
-      {"id": 338, "title": "Counting Bits", "slug": "counting-bits"}
+      {"id": 228, "title": "Summary Ranges", "slug": "summary-ranges"},
+      {"id": 2446, "title": "Determine if Two Events Have Conflict", "slug": "determine-if-two-events-have-conflict"},
+      {"id": 1893, "title": "Check if All the Integers in a Range Are Covered", "slug": "check-if-all-the-integers-in-a-range-are-covered"},
+      {"id": 2848, "title": "Points That Intersect With Cars", "slug": "points-that-intersect-with-cars"}
     ],
     "Medium": [
-      {"id": 198, "title": "House Robber", "slug": "house-robber"},
-      {"id": 322, "title": "Coin Change", "slug": "coin-change"},
-      {"id": 300, "title": "Longest Increasing Subsequence", "slug": "longest-increasing-subsequence"},
-      {"id": 1143, "title": "Longest Common Subsequence", "slug": "longest-common-subsequence"},
-      {"id": 139, "title": "Word Break", "slug": "word-break"}
+      {"id": 56, "title": "Merge Intervals", "slug": "merge-intervals"},
+      {"id": 57, "title": "Insert Interval", "slug": "insert-interval"},
+      {"id": 435, "title": "Non-overlapping Intervals", "slug": "non-overlapping-intervals"},
+      {"id": 452, "title": "Minimum Number of Arrows to Burst Balloons", "slug": "minimum-number-of-arrows-to-burst-balloons"},
+      {"id": 986, "title": "Interval List Intersections", "slug": "interval-list-intersections"}
     ],
     "Hard": [
-      {"id": 10, "title": "Regular Expression Matching", "slug": "regular-expression-matching"},
-      {"id": 312, "title": "Burst Balloons", "slug": "burst-balloons"},
-      {"id": 115, "title": "Distinct Subsequences", "slug": "distinct-subsequences"},
-      {"id": 123, "title": "Best Time to Buy and Sell Stock III", "slug": "best-time-to-buy-and-sell-stock-iii"},
-      {"id": 1335, "title": "Minimum Difficulty of a Job Schedule", "slug": "minimum-difficulty-of-a-job-schedule"}
+      {"id": 1851, "title": "Minimum Interval to Include Each Query", "slug": "minimum-interval-to-include-each-query"},
+      {"id": 352, "title": "Data Stream as Disjoint Intervals", "slug": "data-stream-as-disjoint-intervals"},
+      {"id": 757, "title": "Set Intersection Size At Least Two", "slug": "set-intersection-size-at-least-two"},
+      {"id": 715, "title": "Range Module", "slug": "range-module"},
+      {"id": 2589, "title": "Minimum Time to Complete All Tasks", "slug": "minimum-time-to-complete-all-tasks"}
+    ]
+  },
+  {
+    "name": "Math & Geometry",
+    "tags": ["math", "geometry", "matrix"],
+    "spot_it": "there's a rule in the digits, coordinates or grid that saves you from simulating everything.",
+    "Easy": [
+      {"id": 202, "title": "Happy Number", "slug": "happy-number"},
+      {"id": 66, "title": "Plus One", "slug": "plus-one"},
+      {"id": 9, "title": "Palindrome Number", "slug": "palindrome-number"},
+      {"id": 13, "title": "Roman to Integer", "slug": "roman-to-integer"},
+      {"id": 1071, "title": "Greatest Common Divisor of Strings", "slug": "greatest-common-divisor-of-strings"}
+    ],
+    "Medium": [
+      {"id": 48, "title": "Rotate Image", "slug": "rotate-image"},
+      {"id": 54, "title": "Spiral Matrix", "slug": "spiral-matrix"},
+      {"id": 73, "title": "Set Matrix Zeroes", "slug": "set-matrix-zeroes"},
+      {"id": 50, "title": "Pow(x, n)", "slug": "powx-n"},
+      {"id": 43, "title": "Multiply Strings", "slug": "multiply-strings"}
+    ],
+    "Hard": [
+      {"id": 149, "title": "Max Points on a Line", "slug": "max-points-on-a-line"},
+      {"id": 273, "title": "Integer to English Words", "slug": "integer-to-english-words"},
+      {"id": 233, "title": "Number of Digit One", "slug": "number-of-digit-one"},
+      {"id": 335, "title": "Self Crossing", "slug": "self-crossing"},
+      {"id": 587, "title": "Erect the Fence", "slug": "erect-the-fence"}
+    ]
+  },
+  {
+    "name": "Bit Manipulation",
+    "tags": ["bit-manipulation"],
+    "spot_it": "things cancel in pairs, or a small set of yes/no choices fits in one integer.",
+    "Easy": [
+      {"id": 136, "title": "Single Number", "slug": "single-number"},
+      {"id": 191, "title": "Number of 1 Bits", "slug": "number-of-1-bits"},
+      {"id": 338, "title": "Counting Bits", "slug": "counting-bits"},
+      {"id": 190, "title": "Reverse Bits", "slug": "reverse-bits"},
+      {"id": 268, "title": "Missing Number", "slug": "missing-number"}
+    ],
+    "Medium": [
+      {"id": 137, "title": "Single Number II", "slug": "single-number-ii"},
+      {"id": 371, "title": "Sum of Two Integers", "slug": "sum-of-two-integers"},
+      {"id": 260, "title": "Single Number III", "slug": "single-number-iii"},
+      {"id": 201, "title": "Bitwise AND of Numbers Range", "slug": "bitwise-and-of-numbers-range"},
+      {"id": 421, "title": "Maximum XOR of Two Numbers in an Array", "slug": "maximum-xor-of-two-numbers-in-an-array"}
+    ],
+    "Hard": [
+      {"id": 847, "title": "Shortest Path Visiting All Nodes", "slug": "shortest-path-visiting-all-nodes"},
+      {"id": 1707, "title": "Maximum XOR With an Element From Array", "slug": "maximum-xor-with-an-element-from-array"},
+      {"id": 1178, "title": "Number of Valid Words for Each Puzzle", "slug": "number-of-valid-words-for-each-puzzle"},
+      {"id": 1542, "title": "Find Longest Awesome Substring", "slug": "find-longest-awesome-substring"},
+      {"id": 1611, "title": "Minimum One Bit Operations to Make Integers Zero", "slug": "minimum-one-bit-operations-to-make-integers-zero"}
     ]
   }
 ]

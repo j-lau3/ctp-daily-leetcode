@@ -3,7 +3,7 @@
 A daily pattern to practice, posted into a Discord channel: an easy, a medium and a
 hard LeetCode problem that share one category.
 
-The problems come from problems.json, picked by hand because LeetCode's own tags are
+The problems come from problems.json: NeetCode 150's categories, picked by hand because LeetCode's own tags are
 too loose to teach a pattern. Categories rotate daily; each time one comes round it
 moves on to its next three problems. The date decides the pick, so nothing but the
 last date posted has to be remembered, and the schedule can fire often and late.

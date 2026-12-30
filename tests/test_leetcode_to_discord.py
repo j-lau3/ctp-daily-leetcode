@@ -33,13 +33,12 @@ class Message(unittest.TestCase):
     def test_format(self):
         with mock.patch.dict(os.environ, {"LEETCODE_PING_ROLE_ID": ""}):
             m = lc.to_message(DAY)
-        self.assertTrue(m["content"].startswith("## Pattern of the Day: Two Pointers\n**Spot it when** "))
+        self.assertTrue(m["content"].startswith("## Pattern of the Day: Arrays & Hashing\n**Spot it when** "))
         self.assertIn("all three", m["content"].lower())
         self.assertEqual(m["allowed_mentions"], {"parse": []})
         self.assertEqual([e["title"] for e in m["embeds"]],
-                         ["🟢 Easy: 125. Valid Palindrome", "🟡 Medium: 167. Two Sum II - Input Array Is Sorted",
-                          "🔴 Hard: 42. Trapping Rain Water"])
-        self.assertEqual(m["embeds"][0]["url"], "https://leetcode.com/problems/valid-palindrome/")
+                         ["🟢 Easy: 1. Two Sum", "🟡 Medium: 49. Group Anagrams", "🔴 Hard: 41. First Missing Positive"])
+        self.assertEqual(m["embeds"][0]["url"], "https://leetcode.com/problems/two-sum/")
 
     def test_every_message_fits_and_encourages_all_three(self):
         for n in range(len(lc.PATTERNS) * len(lc.CHEERS)):
