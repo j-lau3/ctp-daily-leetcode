@@ -1,11 +1,11 @@
-// The Discord bot: three LeetCode problems at a time from one category, with a request queue,
-// "Solved" buttons and a weekly review. Discord calls POST /discord for each command and
-// button; each server's Durable Object keeps its data and wakes itself up every day to see if there's something to post.
+// The Discord bot: a LeetCode pattern a week, with a lesson, three problems and a review.
+// Discord calls POST /discord for each command and button; each server's Durable Object keeps
+// its data and wakes itself up every day to see if there's something to post.
 import { DurableObject } from "cloudflare:workers";
 import { api, install, missingPermissions, verify } from "./discord.js";
 import {
-  addRequest, advance, dailyMessages, dayKind, DEFAULT_SCHEDULE, describeQueue, LEVELS, newState, newYork, nextAt,
-  pickReview, reviewMessages, SCHEDULES, solvedParts, streak, upNext,
+  addDays, addRequest, buttons, catchUp, describeQueue, isDue, MARKS, markFields, messagesFor, mondayFrom, newState,
+  newYork, nextAt, nextStep, noteFor, startWeek, STEPS, streak, timeAt, upNext, welcome,
 } from "./pattern.js";
 
 const RETRY = 15 * 60_000;
@@ -17,9 +17,10 @@ export class Server extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
+    // `monday` is the week a problem was posted in, `sent` whether its message is out.
     this.sql.exec(`
-      CREATE TABLE IF NOT EXISTS posts (day TEXT, level TEXT, slug TEXT, topic TEXT, review INTEGER, PRIMARY KEY (day, level));
-      CREATE TABLE IF NOT EXISTS solves (day TEXT, level TEXT, user TEXT, PRIMARY KEY (day, level, user));`);
+      CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY, monday TEXT, level TEXT, slug TEXT, topic TEXT, review INTEGER, sent INTEGER DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS marks (post INTEGER, user TEXT, mark TEXT, at INTEGER, PRIMARY KEY (post, user));`);
   }
 
   now() {
@@ -32,20 +33,24 @@ export class Server extends DurableObject {
 
   // --- Commands ---
 
-  async setup(channel, schedule, hour, role) {
+  async setup(channel, hour, role) {
     const before = await this.load();
-    await this.ctx.storage.put("state", { ...before, channel, days: SCHEDULES[schedule], hour, role });
-    await this.ctx.storage.setAlarm(nextAt(this.now(), hour));
-    // The very first problems go out right away. Later, /setup only changes the settings.
-    if (!before.lastPosted) {
-      try {
-        await this.post(true);
-      } catch (error) {
-        console.error(error);
-        return "Discord had a problem while I was posting. Run `/setup` again in a minute.";
-      }
+    const state = { ...before, channel, hour, role };
+    if (!before.channel) {
+      state.monday = mondayFrom(newYork(this.now()).day);
+      await this.ctx.storage.put("plan", { monday: state.monday, messages: [welcome(state)], sent: 0 });
     }
-    return `Done! New problems in <#${channel}> at ${hour}:00 New York time: ${schedule}. Reviews are on Sundays, once there are three posts to look back on. Anyone can request a topic with \`/topic\`.`;
+    await this.ctx.storage.put("state", state);
+    await this.ctx.storage.setAlarm(nextAt(this.now(), hour));
+    try {
+      await this.post();
+    } catch (error) {
+      console.error(error);
+      return "Discord had a problem while I was posting. Run `/setup` again in a minute.";
+    }
+    const { monday, step } = await this.load();
+    const next = timeAt(addDays(monday, STEPS[step].offset), hour) / 1000;
+    return `Done! I'll post in <#${channel}> on Mondays, Tuesdays, Thursdays and Sundays at ${hour}:00 New York time. Next up: <t:${next}:F>. Anyone can request a topic with \`/topic\`.`;
   }
 
   async request(user, topic) {
@@ -57,110 +62,105 @@ export class Server extends DurableObject {
 
   async queue() {
     const state = await this.load();
-    if (!state.channel) return NOT_SET_UP;
-    let next = nextAt(this.now(), state.hour);
-    if (newYork(next).day === state.lastPosted) next = nextAt(next, state.hour); // set up early in the day
-    return describeQueue(state, newYork(next).day, this.postsSinceReview());
+    return state.channel ? describeQueue(catchUp(state, newYork(this.now()).day)) : NOT_SET_UP;
   }
 
-  // --- Solving ---
+  // --- Marks ---
 
-  /** Marks a problem solved, or takes it back. Returns the message's new parts and a private note. */
-  solve(day, level, user) {
-    const [post] = this.sql.exec("SELECT 1 FROM posts WHERE day = ? AND level = ?", day, level).toArray();
-    if (!post) return null;
-    const undone = this.sql.exec("DELETE FROM solves WHERE day = ? AND level = ? AND user = ?", day, level, user).rowsWritten > 0;
-    if (!undone) this.sql.exec("INSERT INTO solves VALUES (?, ?, ?)", day, level, user);
-    const users = this.sql.exec("SELECT user FROM solves WHERE day = ? AND level = ? ORDER BY rowid", day, level).toArray().map((r) => r.user);
-    return { parts: solvedParts(day, level, users), note: undone ? "Took your solve back." : this.praise(day, user) };
+  /** Saves how someone did on a problem; the same button again takes it back. Returns the
+   *  problem's marks and a private note, or null if the problem doesn't exist. */
+  mark(id, user, mark) {
+    if (!MARKS[mark] || !this.sql.exec("SELECT 1 FROM posts WHERE id = ?", id).toArray().length) return null;
+    const [old] = this.sql.exec("SELECT mark FROM marks WHERE post = ? AND user = ?", id, user).toArray();
+    this.sql.exec("DELETE FROM marks WHERE post = ? AND user = ?", id, user);
+    if (old?.mark === mark) return { marks: this.marksOf(id), note: noteFor(null) };
+    this.sql.exec("INSERT INTO marks VALUES (?, ?, ?, ?)", id, user, mark, this.now());
+    return { marks: this.marksOf(id), note: noteFor(mark, this.streaks().get(user)) };
   }
 
-  praise(day, user) {
-    const [{ n }] = this.sql.exec("SELECT count(*) AS n FROM solves WHERE day = ? AND user = ?", day, user).toArray();
-    const total = Object.keys(LEVELS).length;
-    const days = this.streaks().get(user) ?? 0;
-    return (n === total ? "🏆 All three done!" : `Nice! ${n} of ${total} done.`) + (days > 1 ? ` 🔥 ${days} posts in a row.` : "");
+  marksOf(id) {
+    const marks = Object.fromEntries(Object.keys(MARKS).map((mark) => [mark, []]));
+    for (const { user, mark } of this.sql.exec("SELECT user, mark FROM marks WHERE post = ? ORDER BY at", id)) marks[mark].push(user);
+    return marks;
   }
 
   /** Everyone's current streak, by user. */
   streaks() {
-    const days = this.sql.exec("SELECT DISTINCT day FROM posts ORDER BY day DESC").toArray().map((r) => r.day);
-    const solved = new Map();
-    for (const { user, day } of this.sql.exec("SELECT DISTINCT user, day FROM solves")) {
-      if (!solved.has(user)) solved.set(user, new Set());
-      solved.get(user).add(day);
+    const posts = this.sql.exec("SELECT id FROM posts WHERE sent ORDER BY id DESC").toArray().map((r) => r.id);
+    const marked = new Map();
+    for (const { user, post } of this.sql.exec("SELECT user, post FROM marks")) {
+      if (!marked.has(user)) marked.set(user, new Set());
+      marked.get(user).add(post);
     }
-    const today = newYork(this.now()).day;
-    return new Map([...solved].map(([user, theirs]) => [user, streak(days, theirs, today)]));
+    return new Map([...marked].map(([user, theirs]) => [user, streak(posts, theirs)]));
   }
 
-  /** Every problem posted since the last review, with who solved it. */
-  week() {
-    const rows = this.sql.exec(`SELECT day, level, slug, topic,
-      (SELECT group_concat(user) FROM solves s WHERE s.day = p.day AND s.level = p.level) AS users
-      FROM posts p WHERE day > coalesce((SELECT max(day) FROM posts WHERE review), '') ORDER BY day`).toArray();
-    return rows.map((r) => ({ ...r, users: r.users ? r.users.split(",") : [] }));
-  }
-
-  postsSinceReview() {
-    return new Set(this.week().map((r) => r.day)).size;
+  /** Every problem posted, oldest first, with its marks. */
+  history() {
+    return this.sql.exec("SELECT id, monday, level, slug, topic, review FROM posts WHERE sent ORDER BY id").toArray()
+      .map((r) => ({ ...r, marks: this.marksOf(r.id) }));
   }
 
   // --- Posting ---
 
-  /** Sends today's messages, if there are any and they aren't out. `now` posts on any day. */
-  post(now = false) {
-    // /setup and the alarm can overlap: both wait for the same post.
-    return (this.posting ??= this.sendToday(now).finally(() => (this.posting = null)));
+  /** Sends whatever is due. */
+  post() {
+    // /setup and the alarm can overlap: both wait for the same posts.
+    return (this.posting ??= this.sendDue().finally(() => (this.posting = null)));
   }
 
-  /** Today's messages, or null on a day without any. */
-  plan(state, day, now) {
-    const kind = now ? "pattern" : dayKind(state, day, this.postsSinceReview());
-    if (kind === "review") {
-      const week = this.week();
-      const picks = pickReview(week);
-      if (picks) return { next: null, messages: reviewMessages(state, day, picks, week, this.streaks()) };
-    }
-    return kind === "pattern" ? { next: upNext(state), messages: dailyMessages(state, day) } : null;
-  }
-
-  async sendToday(now) {
-    const day = newYork(this.now()).day;
-    const state = await this.load();
-    // The plan remembers how far a post got, so a retry goes on from there.
+  async sendDue() {
+    // A plan is a post that's on its way. It remembers how far it got, so a retry goes on from there.
     let plan = await this.ctx.storage.get("plan");
-    if (plan?.day !== day) {
-      if (state.lastPosted === day) return;
-      plan = this.plan(state, day, now);
-      if (!plan) return;
-      Object.assign(plan, { day, channel: state.channel, sent: 0 });
+    while ((plan ??= await this.planNext())) {
+      while (plan.sent < plan.messages.length) await this.sendNext(plan);
+      await this.ctx.storage.delete("plan");
+      plan = null;
     }
-    while (plan.sent < plan.messages.length) {
-      const { payload, thread, problem } = plan.messages[plan.sent];
-      if (!plan.message) {
-        if (problem) {
-          this.sql.exec("INSERT OR REPLACE INTO posts VALUES (?, ?, ?, ?, ?)", day, problem.level, problem.slug, problem.topic, plan.next ? 0 : 1);
-        }
-        plan.message = (await api(this.env, "POST", `/channels/${plan.channel}/messages`, payload)).id;
-        if (plan.sent === 0) {
-          // Loaded again: a request can have come in while the message was going out.
-          const latest = await this.load();
-          await this.ctx.storage.put("state", { ...(plan.next ? advance(latest, plan.next) : latest), lastPosted: day });
-        }
-        await this.ctx.storage.put("plan", plan);
-      }
-      if (thread) await this.openThread(plan.channel, plan.message, thread);
-      plan.message = null;
-      plan.sent++;
+  }
+
+  /** Works out the next post if it's due, and saves it together with the state that follows. */
+  async planNext() {
+    const now = newYork(this.now());
+    let state = await this.load();
+    if (!state.channel) return null;
+    state = catchUp(state, now.day);
+    if (!isDue(state, now)) return null;
+    const { request } = upNext(state);
+    if (state.step === 0) state = startWeek(state);
+    const history = this.history();
+    const week = history.filter((r) => r.monday === state.monday && !r.review);
+    const messages = messagesFor(state, { request, week, history, streaks: this.streaks() });
+    for (const { problem: p, payload } of messages) {
+      if (!p) continue;
+      const { id } = this.sql.exec("INSERT INTO posts (monday, level, slug, topic, review) VALUES (?, ?, ?, ?, ?) RETURNING id",
+        state.monday, p.level, p.slug, p.topic, p.review ? 1 : 0).one();
+      p.id = id;
+      payload.components = buttons(id);
+    }
+    const plan = { monday: state.monday, messages, sent: 0 };
+    await this.ctx.storage.put({ state: nextStep(state), plan });
+    return plan;
+  }
+
+  async sendNext(plan) {
+    const { payload, thread, problem } = plan.messages[plan.sent];
+    if (!plan.message) {
+      const { channel } = await this.load();
+      const { id } = await api(this.env, "POST", `/channels/${channel}/messages`, payload);
+      plan.message = { channel, id };
+      if (problem) this.sql.exec("UPDATE posts SET sent = 1 WHERE id = ?", problem.id);
       await this.ctx.storage.put("plan", plan);
     }
-    await this.ctx.storage.delete("plan");
+    if (thread) await this.openThread(plan.message, thread);
+    plan.message = null;
+    plan.sent++;
+    await this.ctx.storage.put("plan", plan);
   }
 
-  async openThread(channel, message, name) {
+  async openThread({ channel, id }, name) {
     try {
-      await api(this.env, "POST", `/channels/${channel}/messages/${message}/threads`, { name, auto_archive_duration: WEEK_IN_MINUTES });
+      await api(this.env, "POST", `/channels/${channel}/messages/${id}/threads`, { name, auto_archive_duration: WEEK_IN_MINUTES });
     } catch (error) {
       // Not allowed, or this message has one already: the problems still go out.
       if (!(error.status >= 400 && error.status < 500) || error.status === 429) throw error;
@@ -174,6 +174,9 @@ export class Server extends DurableObject {
     if (!channel) return;
     let again = nextAt(now, hour);
     try {
+      // A post that couldn't go out for a week is no use any more.
+      const plan = await this.ctx.storage.get("plan");
+      if (plan && newYork(now).day >= addDays(plan.monday, 7)) await this.ctx.storage.delete("plan");
       await this.post();
     } catch (error) {
       console.error(error);
@@ -200,7 +203,7 @@ async function runCommand(interaction, env, ctx) {
     }
     // Posting takes longer than the 3 seconds Discord waits, so the answer follows.
     ctx.waitUntil((async () => {
-      const content = await server.setup(interaction.channel_id, option("days") ?? DEFAULT_SCHEDULE, option("hour") ?? 9, option("role") ?? null);
+      const content = await server.setup(interaction.channel_id, option("hour") ?? 9, option("role") ?? null);
       await api(env, "PATCH", `/webhooks/${interaction.application_id}/${interaction.token}/messages/@original`, { content });
     })());
     return { type: 5, data: { flags: EPHEMERAL } };
@@ -209,12 +212,15 @@ async function runCommand(interaction, env, ctx) {
 }
 
 async function pressButton(interaction, env, ctx) {
-  const [action, day, level] = interaction.data.custom_id.split(":");
-  const result = action === "solved" ? await serverOf(interaction, env).solve(day, level, interaction.member.user.id) : null;
+  const [action, id, mark] = interaction.data.custom_id.split(":");
+  const result = action === "mark" ? await serverOf(interaction, env).mark(Number(id), interaction.member.user.id, mark) : null;
   if (!result) return message("That button no longer works.", EPHEMERAL);
   ctx.waitUntil(api(env, "POST", `/webhooks/${interaction.application_id}/${interaction.token}`, { content: result.note, flags: EPHEMERAL })
     .catch((error) => console.error(error)));
-  return { type: 7, data: result.parts };
+  const [embed] = interaction.message.embeds;
+  return { type: 7, data: {
+    embeds: [{ ...embed, fields: markFields(result.marks) }], components: buttons(id, result.marks), allowed_mentions: { parse: [] },
+  } };
 }
 
 async function handleInteraction(request, env, ctx) {

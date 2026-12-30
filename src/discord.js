@@ -1,4 +1,4 @@
-import { DEFAULT_SCHEDULE, NAMES, SCHEDULES } from "./pattern.js";
+import { NAMES } from "./pattern.js";
 
 const MANAGE_SERVER = "32";
 const NEEDED = { "View Channel": 10, "Send Messages": 11, "Embed Links": 14, "Create Public Threads": 35 }; // bit numbers
@@ -11,7 +11,7 @@ const [STRING, INTEGER, ROLE] = [3, 4, 8];
 const inServers = { type: 1, contexts: [0], integration_types: [0] };
 export const COMMANDS = [
   {
-    ...inServers, name: "topic", description: "Request the topic of an upcoming post",
+    ...inServers, name: "topic", description: "Request the topic of an upcoming week",
     options: [{
       type: STRING, name: "name", description: "The topic", required: true,
       choices: NAMES.map((name) => ({ name, value: name })),
@@ -19,13 +19,9 @@ export const COMMANDS = [
   },
   { ...inServers, name: "queue", description: "See which topics are coming up" },
   {
-    ...inServers, name: "setup", description: "Post the problems in this channel",
+    ...inServers, name: "setup", description: "Post the weekly topics in this channel",
     default_member_permissions: MANAGE_SERVER,
     options: [
-      {
-        type: STRING, name: "days", description: `Days with a new pattern (default ${DEFAULT_SCHEDULE})`,
-        choices: Object.keys(SCHEDULES).map((name) => ({ name, value: name })),
-      },
       { type: INTEGER, name: "hour", description: "Hour to post, 0-23, New York time (default 9)", min_value: 0, max_value: 23 },
       { type: ROLE, name: "role", description: "Role to ping (default none)" },
     ],

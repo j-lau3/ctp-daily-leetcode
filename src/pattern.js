@@ -1,72 +1,73 @@
 // What to post and when: no Discord calls or storage in here, only the rules.
 import patterns from "../problems.json" with { type: "json" };
+import { LESSONS } from "./lessons.js";
 
 export const PATTERNS = patterns;
 export const NAMES = patterns.map((p) => p.name);
 export const LEVELS = { Easy: ["🟢", 0x00b8a3], Medium: ["🟡", 0xffc01e], Hard: ["🔴", 0xff375f] };
-export const CHEERS = [
-  "Try all three! Warm up on the easy, carry the idea into the medium, then take a swing at the hard.",
-  "Go for all three! It's the same idea each time, just better disguised.",
-  "Give all three a shot! Getting stuck on the hard one still teaches you the pattern.",
-  "See if you can do all three! After each one, ask what it had in common with the last.",
-  "All three today? Even 20 honest minutes on the hard one counts.",
+/** The week: one topic, a harder problem each time and more time to solve it. */
+export const STEPS = [
+  { kind: "Easy", offset: 0 }, // days after Monday
+  { kind: "Medium", offset: 1 },
+  { kind: "Hard", offset: 3 },
+  { kind: "Review", offset: 6 },
 ];
+/** What members can say about a problem. All of them keep a streak: trying is what counts. */
+export const MARKS = {
+  solved: { label: "Solved", emoji: "✅", style: 3 },
+  help: { label: "Solved with help", emoji: "🤝", style: 1 },
+  stuck: { label: "Stuck", emoji: "🧱", style: 2 },
+};
 const ZONE = "America/New_York";
 const TOTAL_WEIGHT = patterns.reduce((sum, p) => sum + p.weight, 0);
-const MIN_REVIEW_DAYS = 3; // a review needs a few posts to look back on
-/** The choices for /setup's `days`: weekdays (Monday is 1) that bring a new pattern.
- *  Sunday is never one of them: it's for reviews. */
-export const SCHEDULES = {
-  "Monday, Wednesday and Friday": [1, 3, 5],
-  "Tuesday and Thursday": [2, 4],
-  "Mondays only": [1],
-  "Weekdays": [1, 2, 3, 4, 5],
-  "Every day but Sunday": [1, 2, 3, 4, 5, 6],
-};
-export const DEFAULT_SCHEDULE = "Monday, Wednesday and Friday";
 const LISTED = 10; // people named in one line
 
-/** A server's state. `credit` drives the rotation, `turns` counts how often each category
- *  has come up (so it always moves on to new problems), `queue` is [{ user, topic }]. */
-export const newState = () => ({ channel: null, hour: 9, days: SCHEDULES[DEFAULT_SCHEDULE], role: null, lastPosted: "", credit: {}, turns: {}, queue: [] });
+/** A server's state. `monday` and `step` say which post is next, `topic` and `problems` are the
+ *  current week's. `turns` counts how often each category has come up (so it always moves on to
+ *  new problems), `credit` drives the rotation, `queue` is [{ user, topic }]. */
+export const newState = () => ({
+  channel: null, hour: 9, role: null, monday: null, step: 0, topic: null, problems: [], turns: {}, credit: {}, queue: [],
+});
 
 const patternOf = (topic) => PATTERNS[NAMES.indexOf(topic)];
-const problemOf = (topic, level, slug) => patternOf(topic)?.[level].find((p) => p.slug === slug);
+export const problemOf = (topic, level, slug) => patternOf(topic)?.[level].find((p) => p.slug === slug);
 
 // --- Which category -----------------------------------------------------------------
 
-/** The rotation's next category. Every category earns its weight each turn and the one with
- *  the most credit goes, paying for the whole turn: common ones come up more often, and
- *  their turns are spread out rather than bunched. */
-function rotate(credit) {
+// The first time round every category gets one week, the most common ones first.
+const FIRST_ROUND = [...PATTERNS].sort((a, b) => b.weight - a.weight).map((p) => p.name);
+
+/** After that, every category earns its weight each week and the one with the most credit goes,
+ *  paying for the whole week: common ones come up more often, spread out rather than bunched. */
+function rotate({ turns, credit }) {
+  const unseen = FIRST_ROUND.find((name) => !turns[name]);
+  if (unseen) return { topic: unseen, credit };
   const earned = Object.fromEntries(PATTERNS.map((p) => [p.name, (credit[p.name] ?? 0) + p.weight]));
   const topic = NAMES.reduce((best, name) => (earned[name] > earned[best] ? name : best));
   return { topic, credit: { ...earned, [topic]: earned[topic] - TOTAL_WEIGHT } };
 }
 
-/** What goes out next: the oldest request, or else the rotation's next category. */
+/** The next week's topic: the oldest request, or else the rotation's next category. */
 export function upNext(state) {
   // A category can be renamed or removed while a request for it waits.
   const request = state.queue.find((r) => NAMES.includes(r.topic)) ?? null;
-  return { request, topic: request?.topic ?? rotate(state.credit).topic };
+  return { request, topic: request?.topic ?? rotate(state).topic };
 }
 
-export function problemsFor(state, topic) {
+/** The state once the next topic's week has begun. Requests don't cost the rotation its place. */
+export function startWeek(state) {
+  const { request, topic } = upNext(state);
   const turn = state.turns[topic] ?? 0;
-  return Object.keys(LEVELS).map((level) => {
-    const problems = patternOf(topic)[level];
-    return { level, topic, ...problems[turn % problems.length] };
-  });
-}
-
-/** The state after posting. Requests don't cost the rotation its place. */
-export function advance(state, { request, topic }) {
-  const isRequest = (r) => request && r.user === request.user && r.topic === request.topic;
   return {
     ...state,
-    credit: request ? state.credit : rotate(state.credit).credit,
-    turns: { ...state.turns, [topic]: (state.turns[topic] ?? 0) + 1 },
-    queue: state.queue.filter((r) => !isRequest(r) && NAMES.includes(r.topic)),
+    topic,
+    problems: Object.keys(LEVELS).map((level) => {
+      const problems = patternOf(topic)[level];
+      return { level, ...problems[turn % problems.length] };
+    }),
+    turns: { ...state.turns, [topic]: turn + 1 },
+    credit: request ? state.credit : rotate(state).credit,
+    queue: state.queue.filter((r) => r !== request && NAMES.includes(r.topic)),
   };
 }
 
@@ -85,146 +86,45 @@ export function addRequest(state, user, topic) {
   return { state: { ...state, queue }, reply: `Added **${topic}** to the queue, ${place(queue.length - 1)}.` };
 }
 
-const place = (index) => (index === 0 ? "up next" : `with ${index} ahead of it`);
+const place = (index) => (index === 0 ? "up next week" : `with ${index} ahead of it`);
 
-/** What a day brings: "pattern", "review" or null. `posts` is how many days have been
- *  posted since the last review. */
-export function dayKind(state, day, posts) {
-  const weekday = utc(day).getUTCDay();
-  if (weekday === 0) return posts >= MIN_REVIEW_DAYS ? "review" : null;
-  return state.days.includes(weekday) ? "pattern" : null;
-}
-
-/** The next posts from `day` on: five, or as many as it takes to show every request. */
-export function describeQueue(state, day, posts) {
+/** This week's topic and the next ones: five, or as many as it takes to show every request. */
+export function describeQueue(state) {
   const lines = [];
-  for (; lines.length < 5 || state.queue.length; day = addDays(day, 1)) {
-    const kind = dayKind(state, day, posts);
-    if (!kind) continue;
-    if (kind === "review") {
-      lines.push(`${shortDate(day)}: Review day`);
-      posts = 0;
-      continue;
-    }
-    const next = upNext(state);
-    lines.push(`${shortDate(day)}: ` + (next.request ? `**${next.topic}** (requested by <@${next.request.user}>)` : next.topic));
-    state = advance(state, next);
-    posts++;
+  if (state.step > 0) lines.push(`This week: **${state.topic}**`);
+  let monday = state.step > 0 ? addDays(state.monday, 7) : state.monday;
+  for (let n = 0; n < 5 || state.queue.length; n++, monday = addDays(monday, 7)) {
+    const { request, topic } = upNext(state);
+    lines.push(`${shortDate(monday)}: ` + (request ? `**${topic}** (requested by <@${request.user}>)` : topic));
+    state = startWeek(state);
   }
-  return `**Coming up**\n${lines.join("\n")}`;
+  return `**Topics, week by week**\n${lines.join("\n")}`;
 }
 
-// --- Review day ---------------------------------------------------------------------
+// --- When ---------------------------------------------------------------------------
 
-/** For each level, the problem since the last review that the fewest people solved, from different
- *  categories so that there's a pattern to guess. `week` is one row per problem posted:
- *  { day, level, slug, topic, users }. Returns null when there's too little to look back on. */
-export function pickReview(week) {
-  const rows = week.filter((r) => problemOf(r.topic, r.level, r.slug));
-  if (new Set(rows.map((r) => r.day)).size < MIN_REVIEW_DAYS) return null;
-  const used = new Set();
-  const picks = {};
-  for (const level of Object.keys(LEVELS).reverse()) { // the hard one gets first choice
-    const ranked = rows.filter((r) => r.level === level)
-      .sort((a, b) => used.has(a.topic) - used.has(b.topic) || a.users.length - b.users.length || (a.day < b.day ? -1 : 1));
-    if (!ranked.length) return null;
-    const [{ topic, slug }] = ranked;
-    used.add(topic);
-    picks[level] = { level, topic, ...problemOf(topic, level, slug) };
-  }
-  return Object.keys(LEVELS).map((level) => picks[level]);
+/** The state with its next post in the current week, whatever was missed before. */
+export function catchUp(state, day) {
+  return day >= addDays(state.monday, 7) ? { ...state, monday: mondayFrom(day), step: 0 } : state;
 }
 
-/** How many posting days in a row someone solved at least one problem. `days` is every posting
- *  day, newest first. Today only counts once solved: until then it doesn't break a streak. */
-export function streak(days, solved, today) {
-  let count = 0;
-  for (const day of days) {
-    if (solved.has(day)) count++;
-    else if (day !== today) break;
-  }
-  return count;
+/** Whether the next post is due at `day`, `hour`. */
+export function isDue(state, { day, hour }) {
+  const due = addDays(state.monday, STEPS[state.step].offset);
+  return day > due || (day === due && hour >= state.hour);
 }
 
-export function recap(week, streaks) {
-  const topics = [...new Set(week.map((r) => r.topic))];
-  const solves = week.reduce((sum, r) => sum + r.users.length, 0);
-  const lines = ["## Weekly Recap", `**Patterns:** ${topics.join(", ")}`];
-  if (!solves) return [...lines, "No solves marked yet. Press **Solved** under a problem when you finish it!"].join("\n");
-
-  const people = new Set(week.flatMap((r) => r.users));
-  lines.push(`**Solved:** ${solves} by ${people.size} ${people.size === 1 ? "person" : "people"}`);
-  const top = [...streaks].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  if (top.length) lines.push(`**Top streaks:** ${top.map(([user, n]) => `<@${user}> 🔥 ${n}`).join(", ")}`);
-  const sweeps = new Map();
-  for (const day of new Set(week.map((r) => r.day))) {
-    const [first, ...rest] = week.filter((r) => r.day === day);
-    for (const user of first.users) {
-      if (rest.every((r) => r.users.includes(user))) sweeps.set(user, (sweeps.get(user) ?? 0) + 1);
-    }
-  }
-  const swept = [...sweeps].sort((a, b) => b[1] - a[1]).map(([user, n]) => `<@${user}>` + (n > 1 ? ` (${n} days)` : ""));
-  if (swept.length) lines.push(`**Did all three:** 🏆 ${list(swept)}`);
-  return lines.join("\n");
+/** The state after the current step has been taken care of. */
+export function nextStep(state) {
+  const step = state.step + 1;
+  return step < STEPS.length ? { ...state, step } : { ...state, step: 0, monday: addDays(state.monday, 7) };
 }
 
-const list = (names) => names.slice(0, LISTED).join(", ") + (names.length > LISTED ? ` and ${names.length - LISTED} more` : "");
-
-// --- Messages -----------------------------------------------------------------------
-
-const escape = (text) => text.replace(/([\\*_~`|])/g, "\\$1");
-
-const header = (content, role) => ({
-  payload: { content: role ? `${content}\n<@&${role}>` : content, allowed_mentions: { parse: [], roles: role ? [role] : [] } },
-});
-
-/** The content and button under a problem, which show who solved it. */
-export function solvedParts(day, level, users) {
-  return {
-    content: users.length ? `✅ Solved by ${list(users.map((u) => `<@${u}>`))}` : "",
-    components: [{ type: 1, components: [
-      { type: 2, style: 3, label: users.length ? `Solved (${users.length})` : "Solved", custom_id: `solved:${day}:${level}` },
-    ] }],
-    allowed_mentions: { parse: [] },
-  };
+/** When the time for the current step's problem is up: when the next post comes, in ms. */
+function deadline(state) {
+  const next = nextStep(state);
+  return timeAt(addDays(next.monday, STEPS[next.step].offset), state.hour);
 }
-
-function problemMessage(day, p, review) {
-  const lines = [`Hint: ||${escape(p.hint)}||`];
-  if (review) lines.unshift(`Which pattern is it? ||${p.topic}||`);
-  return {
-    problem: { level: p.level, slug: p.slug, topic: p.topic },
-    thread: `${LEVELS[p.level][0]} ${p.id}. ${p.title}${review ? " (review)" : ""}`.slice(0, 100),
-    payload: {
-      ...solvedParts(day, p.level, []),
-      embeds: [{
-        title: `${LEVELS[p.level][0]} ${p.level}: ${p.id}. ${escape(p.title)}`,
-        url: `https://leetcode.com/problems/${p.slug}/`,
-        description: lines.join("\n"),
-        color: LEVELS[p.level][1],
-      }],
-    },
-  };
-}
-
-/** A normal post: the pattern on top, then a message per problem. */
-export function dailyMessages(state, day) {
-  const { request, topic } = upNext(state);
-  const sent = Object.values(state.turns).reduce((a, b) => a + b, 0);
-  const lines = [`## Pattern of the Day: ${topic}`];
-  if (request) lines.push(`Requested by <@${request.user}>`);
-  lines.push(`**Spot it when** ${patternOf(topic).spot_it}`, "", CHEERS[sent % CHEERS.length]);
-  return [header(lines.join("\n"), state.role), ...problemsFor(state, topic).map((p) => problemMessage(day, p, false))];
-}
-
-/** Review day: the week in numbers, then three problems whose pattern you have to guess. */
-export function reviewMessages(state, day, picks, week, streaks) {
-  const lines = [recap(week, streaks), "", "## Review Day: Guess the Pattern",
-    "These three got the fewest solves since the last review, and each uses a different pattern. Name it before you open the spoiler, then try all three!"];
-  return [header(lines.join("\n"), state.role), ...picks.map((p) => problemMessage(day, p, true))];
-}
-
-// --- Dates --------------------------------------------------------------------------
 
 const parts = new Intl.DateTimeFormat("en-CA", {
   timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23",
@@ -244,6 +144,172 @@ export function nextAt(ms, hour) {
   return t;
 }
 
+/** When it's `hour`:00 in New York on a date. */
+export function timeAt(day, hour) {
+  let t = nextAt(utc(day).getTime(), hour);
+  while (newYork(t).day < day) t = nextAt(t, hour);
+  return t;
+}
+
 const utc = (day) => new Date(`${day}T00:00:00Z`);
-const shortDate = (day) => utc(day).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
-const addDays = (day, n) => new Date(utc(day).getTime() + n * 86_400_000).toISOString().slice(0, 10);
+const shortDate = (day) => utc(day).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+export const addDays = (day, n) => new Date(utc(day).getTime() + n * 86_400_000).toISOString().slice(0, 10);
+/** `day` if it's a Monday, or else the next one. */
+export const mondayFrom = (day) => addDays(day, (8 - utc(day).getUTCDay()) % 7);
+
+// --- Looking back -------------------------------------------------------------------
+
+/** How many posts in a row someone marked. `posts` are ids, newest first. The newest is still
+ *  open, so it doesn't break a streak. */
+export function streak(posts, marked) {
+  let count = 0;
+  for (const [i, id] of posts.entries()) {
+    if (marked.has(id)) count++;
+    else if (i > 0) break;
+  }
+  return count;
+}
+
+/** The problem from an earlier week that gave people the most trouble, or null in the first
+ *  week. `history` has a row per problem: { level, slug, topic, review, marks: { mark: users } }.
+ *  One that was already reviewed only comes back when there's nothing else. */
+export function pickReview(history, topic) {
+  const known = history.filter((r) => !r.review && r.topic !== topic && problemOf(r.topic, r.level, r.slug));
+  const reviewed = new Set(history.filter((r) => r.review).map((r) => r.slug));
+  const fresh = known.filter((r) => !reviewed.has(r.slug));
+  const trouble = ({ marks }) => 2 * marks.stuck.length + marks.help.length;
+  const [pick] = (fresh.length ? fresh : known) // the sort is stable: between equals, the oldest
+    .sort((a, b) => trouble(b) - trouble(a) || a.marks.solved.length - b.marks.solved.length);
+  return pick ? { level: pick.level, topic: pick.topic, ...problemOf(pick.topic, pick.level, pick.slug) } : null;
+}
+
+/** The week in numbers. `week` has the same rows as `history`, `streaks` is a Map by user. */
+export function recap(topic, week, streaks) {
+  const lines = [`## Week in Review: ${topic}`];
+  const solvers = week.map((r) => [...r.marks.solved, ...r.marks.help]);
+  if (week.some((r) => Object.values(r.marks).flat().length)) {
+    lines.push("**Solved:** " + week.map((r, i) => `${LEVELS[r.level][0]} ${solvers[i].length}`).join("  "));
+    const all = week.length === 3 ? solvers[0].filter((user) => solvers.every((s) => s.includes(user))) : [];
+    if (all.length) lines.push(`**Did all three:** 🏆 ${people(all)}`);
+    const top = [...streaks].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    if (top.length) lines.push(`**Top streaks:** ${top.map(([user, n]) => `<@${user}> 🔥 ${n}`).join(", ")}`);
+  } else {
+    lines.push("Nobody marked a problem this week. Press a button under one once you've tried it, even if you got stuck!");
+  }
+  lines.push("", `**What to remember:** ${LESSONS[topic]?.takeaway ?? "What did the three problems have in common?"}`);
+  return lines.join("\n");
+}
+
+const people = (users) =>
+  users.slice(0, LISTED).map((u) => `<@${u}>`).join(", ") + (users.length > LISTED ? ` and ${users.length - LISTED} more` : "");
+
+// --- Messages -----------------------------------------------------------------------
+// Each is { payload, thread?: name, problem?: { level, slug, topic, review } }. The buttons need
+// the problem's id, so they're added when it's saved.
+
+const escape = (text) => text.replace(/([\\*_~`|])/g, "\\$1");
+const mentions = (role) => ({ parse: [], roles: role ? [role] : [] });
+const ping = (role) => (role ? `\n<@&${role}>` : "");
+
+export function welcome(state) {
+  return {
+    payload: {
+      content: `## Learn LeetCode patterns, one a week
+Every week has one topic. You get a short lesson, then three problems that use the same idea:
+
+**Monday:** the lesson and an easy problem, 1 day to solve it
+**Tuesday:** a medium problem, 2 days
+**Thursday:** a hard problem, 3 days
+**Sunday:** a look back, and a problem from an earlier week to test yourself
+
+New here? Start with the lesson and the easy one, and go as far as you can. Late is fine: every problem stays open.
+
+Under each problem, say how it went: ✅ **Solved**, 🤝 **Solved with help** (a hint, the thread, a solution) or 🧱 **Stuck**. All three keep your streak going, because trying is what counts. Names show for solves only.
+
+Use \`/topic\` to request a topic and \`/queue\` to see what's coming. The first week starts <t:${timeAt(state.monday, state.hour) / 1000}:F>.`,
+      allowed_mentions: mentions(null),
+    },
+  };
+}
+
+/** The messages for the current step. On Monday, `state` has to be in its new week already. */
+export function messagesFor(state, { request, week, history, streaks }) {
+  const { kind } = STEPS[state.step];
+  const until = `<t:${deadline(state) / 1000}:R>`;
+  if (kind === "Review") {
+    const messages = [{ payload: { content: recap(state.topic, week, streaks) + ping(state.role), allowed_mentions: mentions(state.role) } }];
+    const pick = pickReview(history, state.topic);
+    if (pick) messages.push(problemMessage(pick, "**Guess the pattern!** This one is from an earlier week. Name its pattern before you open the spoiler.", { review: true }));
+    return messages;
+  }
+  const problem = { topic: state.topic, ...state.problems.find((p) => p.level === kind) };
+  if (kind === "Easy") {
+    return [lessonMessage(state, request), problemMessage(problem, `Read the lesson above, then try this one. The next problem comes ${until}.`)];
+  }
+  const intro = kind === "Medium"
+    ? `Same pattern, one step up. The hard one comes ${until}.`
+    : `The hard one! Even 20 honest minutes on it count. The review is ${until}.`;
+  return [problemMessage(problem, `**${state.topic}:** ${intro}`, { role: state.role })];
+}
+
+function lessonMessage(state, request) {
+  const { idea, example, code, link } = LESSONS[state.topic];
+  return {
+    thread: `📖 ${state.topic}: questions about the lesson`,
+    payload: {
+      content: `## This Week: ${state.topic}` + (request ? `\nRequested by <@${request.user}>` : "") + ping(state.role),
+      embeds: [{
+        title: "The lesson",
+        description: `${idea}\n\n**Spot it when** ${patternOf(state.topic).spot_it}\n\n**Example:** ${example}\n\`\`\`py\n${code}\n\`\`\`\n[Read more](${link})`,
+        color: 0x5865f2,
+      }],
+      allowed_mentions: mentions(state.role),
+    },
+  };
+}
+
+function problemMessage(p, intro, { review = false, role = null } = {}) {
+  const lines = [`Hint: ||${escape(p.hint)}||`];
+  if (review) lines.unshift(`Which pattern is it? ||${p.topic}||`);
+  return {
+    problem: { level: p.level, slug: p.slug, topic: p.topic, review },
+    thread: `${LEVELS[p.level][0]} ${p.id}. ${p.title}${review ? " (review)" : ""}`.slice(0, 100),
+    payload: {
+      content: intro + ping(role),
+      embeds: [{
+        title: `${LEVELS[p.level][0]} ${p.level}: ${p.id}. ${escape(p.title)}`,
+        url: `https://leetcode.com/problems/${p.slug}/`,
+        description: lines.join("\n"),
+        color: LEVELS[p.level][1],
+      }],
+      allowed_mentions: mentions(role),
+    },
+  };
+}
+
+/** The buttons under a problem, with how many pressed each. */
+export function buttons(id, marks) {
+  return [{ type: 1, components: Object.entries(MARKS).map(([mark, { label, emoji, style }]) => ({
+    type: 2, style, emoji: { name: emoji }, custom_id: `mark:${id}:${mark}`,
+    label: marks?.[mark].length ? `${label} (${marks[mark].length})` : label,
+  })) }];
+}
+
+/** The lines under a problem: who solved it, and only how many are stuck. */
+export function markFields(marks) {
+  const solvers = [...marks.solved, ...marks.help];
+  const fields = [];
+  if (solvers.length) fields.push({ name: `Solved by ${solvers.length}`, value: people(solvers) });
+  if (marks.stuck.length) fields.push({ name: `Stuck: ${marks.stuck.length}`, value: "Solved it? Leave a tip in the thread." });
+  return fields;
+}
+
+/** The private note after pressing a button. */
+export function noteFor(mark, days) {
+  const note = {
+    solved: "Nice work!",
+    help: "That counts! Try it again from scratch in a few days to make it stick.",
+    stuck: "Thanks for trying, that's how it starts. Open the hint or ask in the thread. If you get there later, just press another button.",
+  }[mark];
+  return !note ? "Took that back." : note + (days > 1 ? ` 🔥 ${days} in a row.` : "");
+}
