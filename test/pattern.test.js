@@ -89,7 +89,8 @@ const none = { week: [], history: [], streaks: new Map() };
 test("Monday brings the lesson and the easy problem, then one problem at a time", () => {
   let state = p.startWeek({ ...start(), role: "7", queue: [{ user: "5", topic: "Tries" }] });
   const [lesson, easy] = p.messagesFor(state, { ...none, request: { user: "5" } });
-  assert.equal(lesson.payload.content, "## This Week: Tries\nRequested by <@5>\n<@&7>");
+  assert.match(lesson.payload.content, /^## This Week: Tries\nRequested by <@5>\n-# One topic a week: .+\n<@&7>$/);
+  assert.match(easy.payload.embeds[0].footer.text, /Press a button/);
   assert.deepEqual(lesson.payload.allowed_mentions, { parse: [], roles: ["7"] });
   assert.match(easy.payload.content, /next problem comes <t:1799157600:R>/); // Tuesday 9:00
   assert.deepEqual(easy.payload.allowed_mentions.roles, []); // one ping a day

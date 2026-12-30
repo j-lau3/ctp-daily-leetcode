@@ -211,6 +211,10 @@ const escape = (text) => text.replace(/([\\*_~`|])/g, "\\$1");
 const mentions = (role) => ({ parse: [], roles: role ? [role] : [] });
 const ping = (role) => (role ? `\n<@&${role}>` : "");
 
+// Small reminders of how it works, for people who missed the welcome. "-#" is Discord's small text.
+const WEEK_REMINDER = "-# One topic a week: lesson and easy problem today, medium on Tuesday, hard on Thursday, review on Sunday. Request a topic with `/topic`.";
+const BUTTON_REMINDER = "Tried it? Press a button. Stuck counts for your streak too, and late is fine.";
+
 export function welcome(state) {
   return {
     payload: {
@@ -257,7 +261,7 @@ function lessonMessage(state, request) {
   return {
     thread: `📖 ${state.topic}: questions about the lesson`,
     payload: {
-      content: `## This Week: ${state.topic}` + (request ? `\nRequested by <@${request.user}>` : "") + ping(state.role),
+      content: `## This Week: ${state.topic}` + (request ? `\nRequested by <@${request.user}>` : "") + `\n${WEEK_REMINDER}` + ping(state.role),
       embeds: [{
         title: "The lesson",
         description: `${idea}\n\n**Spot it when** ${patternOf(state.topic).spot_it}\n\n**Example:** ${example}\n\`\`\`py\n${code}\n\`\`\`\n[Read more](${link})`,
@@ -281,6 +285,7 @@ function problemMessage(p, intro, { review = false, role = null } = {}) {
         url: `https://leetcode.com/problems/${p.slug}/`,
         description: lines.join("\n"),
         color: LEVELS[p.level][1],
+        footer: { text: BUTTON_REMINDER },
       }],
       allowed_mentions: mentions(role),
     },

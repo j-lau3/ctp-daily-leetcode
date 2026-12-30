@@ -62,6 +62,7 @@ async function press(problem, mark, user) {
   const { type, data } = await send(3, { custom_id }, user, { message: { embeds: problem.embeds } });
   assert.equal(type, 7);
   assert.equal(data.embeds[0].title, problem.embeds[0].title);
+  assert.deepEqual(data.embeds[0].footer, problem.embeds[0].footer);
   await until(() => notes().length > already, "the note after pressing a button");
   return {
     fields: data.embeds[0].fields.map((f) => `${f.name}: ${f.value}`),
@@ -175,7 +176,7 @@ test("Monday: a requested topic's lesson and easy problem, resumed after a failu
   assert.match((await command("queue")).data.content, /\nJan 4: \*\*Graphs\*\* \(requested by <@5>\)\nJan 11: Array \/ String/);
   failNext = (call) => call.body?.components && 500;
   assert.equal(await ringAt("2027-01-04T14:00:00Z"), "2027-01-04T14:15:00.000Z");
-  assert.match(posts()[0].content, /^## This Week: Graphs\nRequested by <@5>\n<@&7>$/);
+  assert.match(posts()[0].content, /^## This Week: Graphs\nRequested by <@5>\n-# .+\n<@&7>$/);
   assert.match(posts()[0].embeds[0].description, /```py\nfrom collections import deque/);
   assert.match(threads()[0], /^📖 Graphs/);
   assert.equal(await ringAt("2027-01-04T14:15:00Z"), "2027-01-05T14:00:00.000Z");
