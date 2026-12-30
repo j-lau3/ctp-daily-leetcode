@@ -47,9 +47,9 @@ Every category first gets one week, which takes 17 weeks, starting with the most
 - twice: Two Pointers, Sliding Window, Stack, Binary Search, Linked List, Trees, Graphs
 - once: Tries, Heap, Backtracking, Dynamic Programming, Greedy, Intervals, Math & Geometry, Bit Manipulation
 
-Each time a category comes up it moves on to its next three problems.
+Each time a category comes up it moves on to its next three problems. The three are picked to go together: the easy one uses the lesson's idea, and the medium and hard each take it a step further.
 
-To change them, edit `problems.json`: each category has its `weight`, how to spot it (`spot_it`) and its problems with their hints. `npm run check` (also run on every PR) confirms each problem exists, is free, has the right difficulty and carries one of the category's LeetCode `tags`. The lessons are in `src/lessons.js`, and a test runs their Python.
+To change them, edit `problems.json`: each category has its `weight`, how to spot it (`spot_it`) and its problems with their hints. The first easy, medium and hard form one week, the second ones the next, and so on, so keep them lined up. A shorter list starts over. `npm run check` (also run on every PR) confirms each problem exists, is free, has the right difficulty and carries one of the category's LeetCode `tags`. The lessons are in `src/lessons.js`, and a test runs their Python.
 
 ## Locally
 

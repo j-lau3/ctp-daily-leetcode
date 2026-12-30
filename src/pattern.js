@@ -219,12 +219,12 @@ export function welcome(state) {
   return {
     payload: {
       content: `## Learn LeetCode patterns, one a week
-Every week has one topic. You get a short lesson, then three problems that use the same idea:
+Every week has one topic. You get a short lesson, then three problems that build on it, each a step up from the last:
 
 **Monday:** the lesson and an easy problem, 1 day to solve it
 **Tuesday:** a medium problem, 2 days
 **Thursday:** a hard problem, 3 days
-**Sunday:** a look back, and a problem from an earlier week to test yourself
+**Sunday:** a look back and, from the second week on, an earlier problem to test yourself
 
 New here? Start with the lesson and the easy one, and go as far as you can. Late is fine: every problem stays open.
 
