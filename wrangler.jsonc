@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ctp-daily-leetcode", // must match the Worker's name in the Cloudflare dashboard
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // One Durable Object per Discord server: its settings, queue and daily alarm.
+  "durable_objects": { "bindings": [{ "name": "SERVERS", "class_name": "Server" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Server"] }]
+}
