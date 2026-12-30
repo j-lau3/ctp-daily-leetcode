@@ -238,16 +238,16 @@ def steps(graph, start, goal):
   },
   "Dynamic Programming": {
     idea: "Solve small versions of the problem first, save the answers, and build bigger ones from them. Start with the rule: how does this answer follow from smaller ones? Write that as a plain recursive function, then save results so nothing is worked out twice.",
-    example: "Count the paths from the top left to the bottom right of a grid, moving only right or down. You can only arrive from above or from the left.",
+    example: "Count the ways to cover a strip 2 squares high with 2 x 1 dominoes. The strip ends in one upright domino or in two flat ones, so its answer follows from two shorter strips.",
     code: `from functools import cache
 
 @cache                             # saves every answer
-def paths(rows, cols):
-    if rows == 1 or cols == 1:
+def ways(length):
+    if length <= 1:
         return 1
-    return paths(rows - 1, cols) + paths(rows, cols - 1)
+    return ways(length - 1) + ways(length - 2)
 
-# paths(3, 7) -> 28`,
+# ways(5) -> 8`,
     takeaway: "Say the rule in words before you code it: \"the best for this is the best of...\" If you can finish that sentence, you've solved it.",
     link: handbook("dynamic-programming"),
   },

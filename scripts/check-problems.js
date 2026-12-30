@@ -22,11 +22,12 @@ async function errorsFor({ pattern, level, problem }) {
 }
 
 const entries = patterns.flatMap((pattern) =>
-  ["Easy", "Medium", "Hard"].flatMap((level) => pattern[level].map((problem) => ({ pattern, level, problem }))));
+  pattern.weeks.flatMap((week) => ["Easy", "Medium", "Hard"].map((level) => ({ pattern, level, problem: week[level] }))));
 const errors = [];
-const todo = [...entries];
+const todo = [...new Map(entries.map((e) => [e.problem.slug, e])).values()]; // an easy one can open two weeks
+const count = todo.length;
 await Promise.all(Array.from({ length: 6 }, async () => {
   while (todo.length) errors.push(...(await errorsFor(todo.pop())));
 }));
-console.log(errors.join("\n") || `all ${entries.length} problems are fine`);
+console.log(errors.join("\n") || `all ${count} problems are fine`);
 process.exitCode = errors.length ? 1 : 0;

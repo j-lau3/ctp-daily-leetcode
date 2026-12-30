@@ -97,9 +97,9 @@ test("Monday brings the lesson and the easy problem, then one problem at a time"
   state = p.nextStep(state);
   const medium = p.messagesFor(state, none);
   assert.deepEqual(medium.map((m) => m.problem.level), ["Medium"]);
-  assert.match(medium[0].payload.content, /hard one comes <t:1799330400:R>.*\n<@&7>/); // Thursday
+  assert.match(medium[0].payload.content, /builds on Monday's problem\. .*hard one comes <t:1799330400:R>.*\n<@&7>/); // Thursday
   const [hard] = p.messagesFor(p.nextStep(state), none);
-  assert.match(hard.payload.content, /review is <t:1799589600:R>/); // Sunday
+  assert.match(hard.payload.content, /builds on Tuesday's problem\. .*review is <t:1799589600:R>/); // Sunday
 });
 
 test("every lesson and problem fits in a message", () => {
@@ -118,7 +118,7 @@ test("every lesson and problem fits in a message", () => {
 });
 
 const row = (topic, level, marks = {}, review = 0) => ({
-  topic, level, review, slug: p.PATTERNS.find((c) => c.name === topic)[level][0].slug,
+  topic, level, review, slug: p.PATTERNS.find((c) => c.name === topic).weeks[0][level].slug,
   marks: { solved: [], help: [], stuck: [], ...marks },
 });
 
@@ -136,10 +136,11 @@ test("the review brings back what gave the most trouble in earlier weeks", () =>
 
 test("the recap names solvers, but not who got stuck", () => {
   const week = [row("Stack", "Easy", { solved: ["1", "2"] }), row("Stack", "Medium", { solved: ["1"], stuck: ["9"] }), row("Stack", "Hard", { help: ["1"], stuck: ["9"] })];
-  const text = p.recap("Stack", week, new Map([["1", 3], ["2", 1]]));
+  const text = p.recap({ topic: "Stack", connection: "All three wait." }, week, new Map([["1", 3], ["2", 1]]));
   assert.match(text, /\*\*Solved:\*\* 🟢 2  🟡 1  🔴 1\n\*\*Did all three:\*\* 🏆 <@1>\n\*\*Top streaks:\*\* <@1> 🔥 3\n/);
+  assert.match(text, /\*\*How they connect:\*\* \|\|All three wait\.\|\|$/);
   assert.ok(!text.includes("<@9>"));
-  assert.match(p.recap("Stack", [row("Stack", "Easy")], new Map()), /Nobody marked/);
+  assert.match(p.recap({ topic: "Stack" }, [row("Stack", "Easy")], new Map()), /Nobody marked/);
   const fields = p.markFields(week[1].marks);
   assert.deepEqual(fields.map((f) => f.name), ["Solved by 1", "Stuck: 1"]);
   assert.ok(!JSON.stringify(fields).includes("<@9>"));
@@ -148,7 +149,7 @@ test("the recap names solvers, but not who got stuck", () => {
 test("a big server's recap and problems still fit", () => {
   const users = Array.from({ length: 300 }, (_, i) => String(10n ** 18n + BigInt(i)));
   const week = Object.keys(p.LEVELS).map((level) => row("Dynamic Programming", level, { solved: users }));
-  assert.ok(p.recap("Dynamic Programming", week, new Map(users.map((u) => [u, 99]))).length <= 1900);
+  assert.ok(p.recap({ topic: "Dynamic Programming", connection: "x".repeat(200) }, week, new Map(users.map((u) => [u, 99]))).length <= 1900);
   assert.ok(p.markFields(week[0].marks)[0].value.length <= 1024);
 });
 
@@ -158,9 +159,19 @@ test("a streak counts posts, and the newest one doesn't break it", () => {
   assert.equal(p.streak([4, 3, 2, 1], new Set([4, 2])), 1);
 });
 
-test("no problem is listed twice, and the dropdown fits Discord's 25 choices", () => {
-  const slugs = p.PATTERNS.flatMap((c) => Object.keys(p.LEVELS).flatMap((l) => c[l].map((x) => x.slug)));
-  assert.equal(new Set(slugs).size, slugs.length);
+test("every week has a connection that fits, and only an easy problem can open two weeks of a category", () => {
+  const seen = new Map();
+  for (const { name, weeks } of p.PATTERNS) for (const week of weeks) {
+    assert.ok(week.connection.length >= 40 && week.connection.length <= 200, week.connection);
+    for (const level of Object.keys(p.LEVELS)) {
+      const { slug } = week[level];
+      if (seen.has(slug)) assert.deepEqual([level, seen.get(slug)], ["Easy", name], slug);
+      seen.set(slug, name);
+    }
+  }
+});
+
+test("the dropdown fits Discord's 25 choices", () => {
   assert.ok(p.NAMES.length <= 25);
 });
 

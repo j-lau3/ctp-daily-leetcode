@@ -49,7 +49,7 @@ Every category first gets one week, which takes 17 weeks, starting with the most
 
 Each time a category comes up it moves on to its next three problems. The three are picked to go together: the easy one uses the lesson's idea, and the medium and hard each take it a step further.
 
-To change them, edit `problems.json`: each category has its `weight`, how to spot it (`spot_it`) and its problems with their hints. The first easy, medium and hard form one week, the second ones the next, and so on, so keep them lined up. A shorter list starts over. `npm run check` (also run on every PR) confirms each problem exists, is free, has the right difficulty and carries one of the category's LeetCode `tags`. The lessons are in `src/lessons.js`, and a test runs their Python.
+To change them, edit `problems.json`: each category has its `weight`, how to spot it (`spot_it`) and its `weeks`, most important first. A week has an easy, a medium and a hard problem with their hints, and the `connection` between them, which Sunday's review reveals. If you can't write that in a sentence or two, the three don't belong together. `npm run check` (also run on every PR) confirms each problem exists, is free, has the right difficulty and carries one of the category's LeetCode `tags`. The lessons are in `src/lessons.js`, and a test runs their Python.
 
 ## Locally
 

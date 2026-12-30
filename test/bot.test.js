@@ -202,7 +202,7 @@ test("the buttons switch, undo and keep streaks", async () => {
 
 test("Tuesday and Thursday: one problem each, even without its thread", async () => {
   await ringAt("2027-01-05T14:00:00Z");
-  assert.match(posts()[0].content, /^\*\*Graphs:\*\* Same pattern/);
+  assert.match(posts()[0].content, /^\*\*Graphs:\*\* This builds on Monday's problem/);
   assert.match(problems()[0].embeds[0].title, /Medium/);
   assert.match((await press(problems()[0], "help", "7")).note, /🔥 2 in a row/);
   await ringAt("2027-01-06T14:00:00Z");
@@ -216,7 +216,7 @@ test("Tuesday and Thursday: one problem each, even without its thread", async ()
 test("Sunday: a recap, and from the second week a problem to guess the pattern of", async () => {
   await ringAt("2027-01-10T14:00:00Z");
   assert.equal(posts().length, 1); // nothing from an earlier week yet
-  assert.match(posts()[0].content, /^## Week in Review: Graphs\n\*\*Solved:\*\* 🟢 1  🟡 1  🔴 1\n\*\*Did all three:\*\* 🏆 <@7>\n[^]*What to remember/);
+  assert.match(posts()[0].content, /^## Week in Review: Graphs\n\*\*Solved:\*\* 🟢 1  🟡 1  🔴 1\n\*\*Did all three:\*\* 🏆 <@7>\n[^]*What to remember[^]*How they connect:\*\* \|\|/);
 
   await ringAt("2027-01-11T14:00:00Z");
   assert.match(posts()[0].content, /This Week: Array \/ String/);

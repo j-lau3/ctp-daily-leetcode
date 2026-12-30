@@ -22,15 +22,15 @@ const ZONE = "America/New_York";
 const TOTAL_WEIGHT = patterns.reduce((sum, p) => sum + p.weight, 0);
 const LISTED = 10; // people named in one line
 
-/** A server's state. `monday` and `step` say which post is next, `topic` and `problems` are the
- *  current week's. `turns` counts how often each category has come up (so it always moves on to
+/** A server's state. `monday` and `step` say which post is next, `topic`, `problems` and
+ *  `connection` are the current week's. `turns` counts how often each category has come up (so it always moves on to
  *  new problems), `credit` drives the rotation, `queue` is [{ user, topic }]. */
 export const newState = () => ({
-  channel: null, hour: 9, role: null, monday: null, step: 0, topic: null, problems: [], turns: {}, credit: {}, queue: [],
+  channel: null, hour: 9, role: null, monday: null, step: 0, topic: null, problems: [], connection: null, turns: {}, credit: {}, queue: [],
 });
 
 const patternOf = (topic) => PATTERNS[NAMES.indexOf(topic)];
-export const problemOf = (topic, level, slug) => patternOf(topic)?.[level].find((p) => p.slug === slug);
+export const problemOf = (topic, level, slug) => patternOf(topic)?.weeks.map((w) => w[level]).find((p) => p.slug === slug);
 
 // --- Which category -----------------------------------------------------------------
 
@@ -58,13 +58,13 @@ export function upNext(state) {
 export function startWeek(state) {
   const { request, topic } = upNext(state);
   const turn = state.turns[topic] ?? 0;
+  const { weeks } = patternOf(topic);
+  const { connection, ...problems } = weeks[turn % weeks.length];
   return {
     ...state,
     topic,
-    problems: Object.keys(LEVELS).map((level) => {
-      const problems = patternOf(topic)[level];
-      return { level, ...problems[turn % problems.length] };
-    }),
+    problems: Object.keys(LEVELS).map((level) => ({ level, ...problems[level] })),
+    connection,
     turns: { ...state.turns, [topic]: turn + 1 },
     credit: request ? state.credit : rotate(state).credit,
     queue: state.queue.filter((r) => r !== request && NAMES.includes(r.topic)),
@@ -183,8 +183,9 @@ export function pickReview(history, topic) {
   return pick ? { level: pick.level, topic: pick.topic, ...problemOf(pick.topic, pick.level, pick.slug) } : null;
 }
 
-/** The week in numbers. `week` has the same rows as `history`, `streaks` is a Map by user. */
-export function recap(topic, week, streaks) {
+/** The week in numbers and what its problems had in common. That stays behind a spoiler, for people
+ *  still catching up. `week` has the same rows as `history`, `streaks` is a Map by user. */
+export function recap({ topic, connection }, week, streaks) {
   const lines = [`## Week in Review: ${topic}`];
   const solvers = week.map((r) => [...r.marks.solved, ...r.marks.help]);
   if (week.some((r) => Object.values(r.marks).flat().length)) {
@@ -197,6 +198,7 @@ export function recap(topic, week, streaks) {
     lines.push("Nobody marked a problem this week. Press a button under one once you've tried it, even if you got stuck!");
   }
   lines.push("", `**What to remember:** ${LESSONS[topic]?.takeaway ?? "What did the three problems have in common?"}`);
+  if (connection) lines.push("", `**How they connect:** ||${escape(connection)}||`);
   return lines.join("\n");
 }
 
@@ -241,7 +243,7 @@ export function messagesFor(state, { request, week, history, streaks }) {
   const { kind } = STEPS[state.step];
   const until = `<t:${deadline(state) / 1000}:R>`;
   if (kind === "Review") {
-    const messages = [{ payload: { content: recap(state.topic, week, streaks) + ping(state.role), allowed_mentions: mentions(state.role) } }];
+    const messages = [{ payload: { content: recap(state, week, streaks) + ping(state.role), allowed_mentions: mentions(state.role) } }];
     const pick = pickReview(history, state.topic);
     if (pick) messages.push(problemMessage(pick, "**Guess the pattern!** This one is from an earlier week. Name its pattern before you open the spoiler.", { review: true }));
     return messages;
@@ -251,8 +253,8 @@ export function messagesFor(state, { request, week, history, streaks }) {
     return [lessonMessage(state, request), problemMessage(problem, `Read the lesson above, then try this one. The next problem comes ${until}.`)];
   }
   const intro = kind === "Medium"
-    ? `Same pattern, one step up. The hard one comes ${until}.`
-    : `The hard one! Even 20 honest minutes on it count. The review is ${until}.`;
+    ? `This builds on Monday's problem. What carries over? The hard one comes ${until}.`
+    : `This builds on Tuesday's problem. What carries over? Even 20 honest minutes count. The review is ${until}.`;
   return [problemMessage(problem, `**${state.topic}:** ${intro}`, { role: state.role })];
 }
 
